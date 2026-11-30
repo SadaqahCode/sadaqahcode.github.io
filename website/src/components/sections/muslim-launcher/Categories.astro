@@ -1,0 +1,387 @@
+
+---
+import Section from "@/components/ui/Section.astro";
+
+const categories = [
+  {
+    num: "01",
+    type: "deen",
+    name: "Deen",
+    text: "Applications supporting religious practice and learning.",
+  },
+  {
+    num: "02",
+    type: "necessary",
+    name: "Dunya — necessary",
+    text: "Applications needed for everyday responsibilities.",
+  },
+  {
+    num: "03",
+    type: "optional",
+    name: "Dunya — optional",
+    text: "Applications used for optional activities and entertainment.",
+  },
+  {
+    num: "04",
+    type: "risk",
+    name: "Fitnah risk",
+    text: "Applications that may expose users to harmful or distracting content.",
+  },
+];
+---
+
+<Section id="categories" alt>
+  <div class="categories">
+
+    <div class="section-index">
+      <span>03 / Awareness framework</span>
+      <span class="index-line" aria-hidden="true"></span>
+    </div>
+
+    <div class="categories-heading">
+
+      <h2>
+        Organize with<br />
+        <span>awareness.</span>
+      </h2>
+
+      <p>
+        Applications are categorized according to
+        their purpose and potential impact.
+      </p>
+
+    </div>
+
+    <div class="category-grid">
+
+      {
+        categories.map((category) => (
+          <article
+            class:list={[
+              "category",
+              category.type,
+            ]}
+          >
+
+            <div class="category-top">
+
+              <div class="category-symbol" aria-hidden="true">
+
+                {
+                  category.type === "deen" && (
+                    <svg viewBox="0 0 80 80" fill="none">
+                      <circle cx="40" cy="40" r="29" />
+                      <path d="M40 11v58M11 40h58" />
+                      <circle cx="40" cy="40" r="13" />
+                      <circle cx="40" cy="40" r="4" fill="currentColor" />
+                    </svg>
+                  )
+                }
+
+                {
+                  category.type === "necessary" && (
+                    <svg viewBox="0 0 80 80" fill="none">
+                      <rect x="13" y="13" width="54" height="54" rx="5" />
+                      <rect x="25" y="25" width="30" height="30" rx="3" />
+                      <path d="M40 25v30M25 40h30" />
+                    </svg>
+                  )
+                }
+
+                {
+                  category.type === "optional" && (
+                    <svg viewBox="0 0 80 80" fill="none">
+                      <circle cx="28" cy="28" r="16" />
+                      <circle cx="52" cy="28" r="16" />
+                      <circle cx="28" cy="52" r="16" />
+                      <circle cx="52" cy="52" r="16" />
+                    </svg>
+                  )
+                }
+
+                {
+                  category.type === "risk" && (
+                    <svg viewBox="0 0 80 80" fill="none">
+                      <path d="m40 10 30 54H10Z" />
+                      <path d="m40 23 18 32H22Z" />
+                      <path d="M40 34v9" />
+                      <circle cx="40" cy="49" r="1.5" fill="currentColor" />
+                    </svg>
+                  )
+                }
+
+              </div>
+
+              <span class="category-number">
+                {category.num} / 04
+              </span>
+
+            </div>
+
+            <div class="category-content">
+              <h3>{category.name}</h3>
+              <p>{category.text}</p>
+            </div>
+
+          </article>
+        ))
+      }
+
+    </div>
+
+    <div class="category-note">
+
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5M12 7h.01" />
+      </svg>
+
+      <p>
+        A framework for personal awareness and
+        reflection, not automatic judgments about users.
+      </p>
+
+    </div>
+
+  </div>
+</Section>
+
+<style>
+  .categories {
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .section-index {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+
+    color: var(--primary);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .index-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .categories-heading {
+    max-width: 800px;
+    margin-bottom: 3rem;
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+
+    font-size: clamp(3rem, 6vw, 5.75rem);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.065em;
+  }
+
+  h2 span {
+    color: var(--primary);
+  }
+
+  .categories-heading p {
+    max-width: 50ch;
+
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .category {
+    --category-color: var(--primary);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 280px;
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    transition:
+      border-color var(--duration-normal),
+      background var(--duration-normal);
+  }
+
+  .necessary {
+    --category-color: #507fb4;
+  }
+
+  .optional {
+    --category-color: #ac873f;
+  }
+
+  .risk {
+    --category-color: #b76b61;
+  }
+
+  .category-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .category-symbol {
+    display: grid;
+    place-items: center;
+
+    width: 88px;
+    height: 88px;
+
+    color: var(--category-color);
+
+    background:
+      color-mix(
+        in srgb,
+        var(--category-color) 8%,
+        var(--surface)
+      );
+
+    border-radius: var(--radius-lg);
+
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .category-symbol svg {
+    width: 65px;
+    height: 65px;
+
+    stroke: currentColor;
+    stroke-width: 1.2;
+  }
+
+  .category-number {
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  h3 {
+    margin-bottom: 0.75rem;
+
+    font-size: clamp(1.5rem, 3vw, 2.35rem);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+
+  .category-content p {
+    max-width: 42ch;
+    margin: 0;
+
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  @media (hover: hover) {
+    .category:hover {
+      border-color: var(--category-color);
+    }
+
+    .category:hover .category-symbol {
+      transform: translateY(-4px) scale(1.04);
+    }
+  }
+
+  .category-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.85rem;
+    margin: 2.5rem auto 0;
+
+    color: var(--primary);
+  }
+
+  .category-note svg {
+    flex-shrink: 0;
+  }
+
+  .category-note p {
+    max-width: 68ch;
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+
+  @media (max-width: 640px) {
+    .section-index {
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: clamp(2.8rem, 11vw, 4rem);
+    }
+
+    .category-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .category {
+      min-height: 230px;
+    }
+
+    .category-top {
+      margin-bottom: 2rem;
+    }
+
+    .category-symbol {
+      width: 70px;
+      height: 70px;
+    }
+
+    .category-symbol svg {
+      width: 52px;
+      height: 52px;
+    }
+
+    .category-note {
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .category:hover .category-symbol {
+      transform: none;
+    }
+  }
+</style>

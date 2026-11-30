@@ -1,5 +1,8 @@
+
 ---
+import "@/styles/core.css";
 import "@/styles/home.css";
+
 import SiteHeader from "@/components/layout/SiteHeader.astro";
 import SiteFooter from "@/components/layout/SiteFooter.astro";
 import Seo from "@/components/layout/Seo.astro";
@@ -22,15 +25,106 @@ const {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Seo title={title} description={description} {...seo} />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <!-- Apply theme before the first paint -->
+
+    <script is:inline>
+      (() => {
+        let preference = "system";
+
+        try {
+          const stored = localStorage.getItem(
+            "sadaqah-theme"
+          );
+
+          if (
+            stored === "light" ||
+            stored === "dark" ||
+            stored === "system"
+          ) {
+            preference = stored;
+          }
+        } catch {
+          // Fall back to system preference.
+        }
+
+        const theme =
+          preference === "system"
+            ? window.matchMedia(
+                "(prefers-color-scheme: dark)"
+              ).matches
+              ? "dark"
+              : "light"
+            : preference;
+
+        document.documentElement.dataset.theme = theme;
+
+        document.documentElement.dataset.themePreference =
+          preference;
+      })();
+    </script>
+
+    <Seo
+      title={title}
+      description={description}
+      {...seo}
+    />
   </head>
+
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
+
     <SiteHeader links={navLinks} />
+
     <main id="main">
       <slot />
     </main>
+
     <SiteFooter />
+
+    <script>
+      import "@/scripts/theme";
+    </script>
+
+    <script>
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (
+        !reducedMotion &&
+        "IntersectionObserver" in window
+      ) {
+        const elements = document.querySelectorAll(
+          "main .section h2, main .section .card"
+        );
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.08,
+          }
+        );
+
+        elements.forEach((element) => {
+          element.classList.add("reveal");
+          observer.observe(element);
+        });
+      }
+    </script>
   </body>
 </html>

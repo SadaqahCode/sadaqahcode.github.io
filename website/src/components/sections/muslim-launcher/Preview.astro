@@ -1,0 +1,145 @@
+
+---
+interface Props {
+  src: string;
+}
+
+const { src } = Astro.props;
+---
+
+<section id="preview" class="preview-section">
+  <div class="container">
+
+    <figure class="product-preview">
+
+      <div class="preview-header">
+        <span class="preview-label">
+          <span class="preview-dot" aria-hidden="true"></span>
+          A closer look
+        </span>
+
+        <span class="preview-platform">
+          Android
+        </span>
+      </div>
+
+      <div class="preview-image">
+        <img
+          src={src}
+          alt="Muslim Launcher screenshots"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+
+      <figcaption>
+        <span>Muslim Launcher</span>
+        <span>Designed around awareness.</span>
+      </figcaption>
+
+    </figure>
+
+  </div>
+</section>
+
+<style>
+  .preview-section {
+    padding-block: 0 clamp(4rem, 8vw, 8rem);
+  }
+
+  .product-preview {
+    position: relative;
+
+    max-width: 1240px;
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2.5rem);
+
+    background: var(--bg-alt);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+  }
+
+  .preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .preview-label {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .preview-dot {
+    width: 6px;
+    height: 6px;
+
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  .preview-platform {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .preview-image {
+    overflow: hidden;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 0.5rem 1rem;
+    margin-top: 1.5rem;
+
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 640px) {
+    .product-preview {
+      padding: 0.85rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .preview-image {
+      border-radius: var(--radius-md);
+    }
+
+    .preview-header,
+    figcaption {
+      font-size: 0.65rem;
+    }
+
+    .preview-header {
+      margin-bottom: 0.85rem;
+    }
+
+    figcaption {
+      margin-top: 0.85rem;
+    }
+  }
+</style>

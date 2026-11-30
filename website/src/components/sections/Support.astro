@@ -1,30 +1,927 @@
+
 ---
 import Section from "@/components/ui/Section.astro";
-import ButtonLink from "@/components/ui/ButtonLink.astro";
+
+const resources = [
+  {
+    icon: "server",
+    title: "Infrastructure",
+    description: "Servers and hosting",
+  },
+  {
+    icon: "globe",
+    title: "Domains",
+    description: "Keeping projects accessible",
+  },
+  {
+    icon: "testing",
+    title: "Testing",
+    description: "Quality and reliability",
+  },
+  {
+    icon: "code",
+    title: "Development",
+    description: "Maintenance and improvements",
+  },
+];
+
+const platforms = [
+  {
+    icon: "collective",
+    title: "Open Collective",
+    description: "Support the initiative",
+    href: "https://opencollective.com/sadaqahcode",
+  },
+  {
+    icon: "sponsors",
+    title: "GitHub Sponsors",
+    description: "Support open-source work",
+    href: "https://github.com/sponsors/SadaqahCode",
+  },
+];
+
+const otherWays = [
+  {
+    icon: "share",
+    title: "Share projects",
+  },
+  {
+    icon: "bug",
+    title: "Report bugs",
+  },
+  {
+    icon: "code",
+    title: "Share your skills",
+  },
+  {
+    icon: "heart",
+    title: "Make dua",
+  },
+];
+
+const icons: Record<string, string[]> = {
+  server: [
+    "M4 3h16a1 1 0 0 1 1 1v6H3V4a1 1 0 0 1 1-1Z",
+    "M3 14h18v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z",
+    "M7 6.5h.01M7 17.5h.01",
+  ],
+  globe: [
+    "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z",
+    "M2 12h20",
+    "M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20Z",
+  ],
+  testing: [
+    "M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3",
+    "M7 15h10",
+  ],
+  code: [
+    "m8 6-6 6 6 6",
+    "m16 6 6 6-6 6",
+    "m14 4-4 16",
+  ],
+  share: [
+    "M15 5a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z",
+    "M3 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z",
+    "M15 19a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z",
+    "m8.5 10.5 7-4M8.5 13.5l7 4",
+  ],
+  bug: [
+    "m8 3 2 3M16 3l-2 3",
+    "M7 9a5 5 0 0 1 10 0v6a5 5 0 0 1-10 0Z",
+    "M3 9h4M17 9h4M3 15h4M17 15h4M12 10v10",
+  ],
+  heart: [
+    "M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1 7.8 7.6 7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z",
+  ],
+};
 ---
 
-<Section id="support" containerClass="narrow center">
-  <h2>Support the work</h2>
-  <p>
-    We aim to keep our projects freely accessible and free from
-    advertisements. Maintaining open-source software still requires
-    resources — including servers, domains, testing, and ongoing
-    development.
-  </p>
-  <p>
-    Contributions help sustain the infrastructure and the work behind
-    these projects.
-  </p>
-  <div class="actions center">
-    <ButtonLink href="https://opencollective.com/sadaqahcode" blank>
-      Open Collective
-    </ButtonLink>
-    <ButtonLink href="https://github.com/sponsors/SadaqahCode" variant="ghost" blank>
-      GitHub Sponsors
-    </ButtonLink>
+<Section id="support">
+  <div class="support">
+
+    <!-- Section index -->
+
+    <div class="section-index">
+      <span>06 / Support the work</span>
+      <span class="index-line" aria-hidden="true"></span>
+    </div>
+
+    <!-- Main composition -->
+
+    <div class="support-main">
+
+      <div class="support-copy">
+
+        <h2 class="support-heading">
+          Free to use.<br />
+          <span>Built to last.</span>
+        </h2>
+
+        <div class="support-description">
+          <p>
+            We aim to keep our projects freely
+            accessible and free from advertisements.
+            Maintaining open-source software still
+            requires resources — including servers,
+            domains, testing, and ongoing development.
+          </p>
+
+          <p>
+            Contributions help sustain the infrastructure
+            and the work behind these projects.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Operational resources -->
+
+      <div class="resource-panel">
+
+        <div class="resource-header">
+          <span class="resource-dot" aria-hidden="true"></span>
+          <h3>What support helps sustain</h3>
+        </div>
+
+        <ul class="resource-list">
+          {
+            resources.map((resource) => (
+              <li class="resource-item">
+
+                <div class="resource-icon">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    {
+                      icons[resource.icon].map((d) => (
+                        <path d={d} />
+                      ))
+                    }
+                  </svg>
+                </div>
+
+                <div class="resource-content">
+                  <span class="resource-title">
+                    {resource.title}
+                  </span>
+
+                  <span class="resource-description">
+                    {resource.description}
+                  </span>
+                </div>
+
+                <span
+                  class="resource-indicator"
+                  aria-hidden="true"
+                ></span>
+
+              </li>
+            ))
+          }
+        </ul>
+
+      </div>
+
+    </div>
+
+    <!-- Support platforms -->
+
+    <div class="support-platforms">
+
+      {
+        platforms.map((platform) => (
+          <a
+            class="platform-card"
+            href={platform.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <div class="platform-top">
+
+              <div
+                class:list={[
+                  "platform-icon",
+                  platform.icon,
+                ]}
+                aria-hidden="true"
+              >
+
+                {
+                  platform.icon === "collective" && (
+                    <svg
+                      width="38"
+                      height="38"
+                      viewBox="0 0 40 40"
+                      fill="none"
+                    >
+                      <circle
+                        cx="20"
+                        cy="20"
+                        r="15"
+                        stroke="#8dbbff"
+                        stroke-width="6"
+                      />
+
+                      <path
+                        d="M30.6 9.4A15 15 0 1 0 30.6 30.6"
+                        stroke="#2876ed"
+                        stroke-width="6"
+                      />
+                    </svg>
+                  )
+                }
+
+                {
+                  platform.icon === "sponsors" && (
+                    <svg
+                      width="32"
+                      height="32"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      {
+                        icons.heart.map((d) => (
+                          <path d={d} />
+                        ))
+                      }
+                    </svg>
+                  )
+                }
+
+              </div>
+
+              <span class="platform-arrow">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </span>
+
+            </div>
+
+            <div class="platform-content">
+              <h3>{platform.title}</h3>
+              <p>{platform.description}</p>
+            </div>
+
+            <span class="sr-only">
+              Opens in a new tab
+            </span>
+
+          </a>
+        ))
+      }
+
+    </div>
+
+    <!-- Non-financial support -->
+
+    <div class="other-support">
+
+      <div class="other-heading">
+        <h3>Support comes in many forms.</h3>
+
+        <p>
+          Financial contributions are not the only
+          way to support the work.
+        </p>
+      </div>
+
+      <ul class="other-list">
+        {
+          otherWays.map((way) => (
+            <li class="other-item">
+
+              <div class="other-icon">
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  {
+                    icons[way.icon].map((d) => (
+                      <path d={d} />
+                    ))
+                  }
+                </svg>
+              </div>
+
+              <span>{way.title}</span>
+
+            </li>
+          ))
+        }
+      </ul>
+
+    </div>
+
   </div>
-  <p class="muted">
-    You can also contribute by sharing projects, reporting bugs,
-    contributing your skills, or making dua.
-  </p>
 </Section>
+
+<style>
+  /* =====================================
+     Section foundation
+     ===================================== */
+
+  .support {
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .section-index {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+
+    color: var(--primary);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .index-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* =====================================
+     Main composition
+     ===================================== */
+
+  .support-main {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 1fr);
+
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .support-copy {
+    min-width: 0;
+  }
+
+  .support-heading {
+    margin-bottom: 2.5rem;
+
+    font-size: clamp(3rem, 6vw, 5.75rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.065em;
+  }
+
+  .support-heading span {
+    color: var(--primary);
+  }
+
+  .support-description {
+    max-width: 54ch;
+  }
+
+  .support-description p {
+    color: var(--muted);
+
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.85;
+
+    text-wrap: pretty;
+  }
+
+  .support-description p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* =====================================
+     Resource panel
+     ===================================== */
+
+  .resource-panel {
+    position: relative;
+    isolation: isolate;
+
+    min-width: 0;
+
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+
+    background: var(--bg-alt);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+  }
+
+  .resource-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    margin-bottom: 1.5rem;
+  }
+
+  .resource-header h3 {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .resource-dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  .resource-list {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+  }
+
+  .resource-item {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr) 8px;
+
+    align-items: center;
+    gap: 1rem;
+
+    padding-block: 1.25rem;
+
+    border-top: 1px solid var(--border);
+  }
+
+  .resource-item:last-child {
+    padding-bottom: 0.25rem;
+  }
+
+  .resource-icon {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    color: var(--primary);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+
+    transition:
+      background var(--duration-normal),
+      color var(--duration-normal),
+      border-color var(--duration-normal),
+      transform 400ms var(--ease-out);
+  }
+
+  .resource-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    min-width: 0;
+  }
+
+  .resource-title {
+    color: var(--text);
+
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .resource-description {
+    color: var(--muted);
+
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .resource-indicator {
+    width: 6px;
+    height: 6px;
+
+    background: var(--primary);
+    border-radius: 50%;
+
+    opacity: 0.35;
+
+    transition:
+      opacity var(--duration-normal),
+      box-shadow var(--duration-normal);
+  }
+
+  @media (hover: hover) {
+    .resource-item:hover .resource-icon {
+      color: var(--on-primary);
+      background: var(--primary);
+      border-color: var(--primary);
+
+      transform: translateY(-2px);
+    }
+
+    .resource-item:hover .resource-indicator {
+      opacity: 1;
+
+      box-shadow:
+        0 0 10px
+        color-mix(
+          in srgb,
+          var(--primary) 40%,
+          transparent
+        );
+    }
+  }
+
+  /* =====================================
+     Support platforms
+     ===================================== */
+
+  .support-platforms {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+
+    margin-top: clamp(3rem, 7vw, 6rem);
+  }
+
+  .platform-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 220px;
+
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+
+    color: var(--text);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    transition:
+      transform 400ms var(--ease-out),
+      border-color var(--duration-normal),
+      box-shadow 400ms var(--ease-out);
+  }
+
+  .platform-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .platform-icon {
+    display: grid;
+    place-items: center;
+
+    width: 60px;
+    height: 60px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    transition:
+      transform 400ms var(--ease-out);
+  }
+
+  .collective {
+    background: rgb(40 118 237 / 0.07);
+  }
+
+  .sponsors {
+    color: #d65b98;
+    background: rgb(214 91 152 / 0.07);
+  }
+
+  .platform-arrow {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    transition:
+      transform 400ms var(--ease-out),
+      color var(--duration-normal),
+      background var(--duration-normal),
+      border-color var(--duration-normal);
+  }
+
+  .platform-content h3 {
+    margin-bottom: 0.6rem;
+
+    color: var(--text);
+
+    font-size: clamp(1.5rem, 3vw, 2.15rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+
+  .platform-content p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  @media (hover: hover) {
+    .platform-card:hover {
+      color: var(--text);
+      border-color: var(--primary);
+
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .platform-card:hover .platform-icon {
+      transform: translateY(-3px);
+    }
+
+    .platform-card:hover .platform-arrow {
+      color: var(--on-primary);
+      background: var(--primary);
+      border-color: var(--primary);
+
+      transform: rotate(8deg);
+    }
+  }
+
+  .platform-card:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
+  }
+
+  /* =====================================
+     Other forms of support
+     ===================================== */
+
+  .other-support {
+    margin-top: clamp(3.5rem, 7vw, 6rem);
+    padding-top: 3rem;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+  }
+
+  .other-heading h3 {
+    margin-bottom: 0.85rem;
+
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+
+  .other-heading p {
+    max-width: 48ch;
+    margin: 0 auto;
+
+    color: var(--muted);
+
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .other-list {
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 1rem 2.5rem;
+
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+  }
+
+  .other-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    color: var(--muted);
+
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    transition:
+      color var(--duration-normal);
+  }
+
+  .other-icon {
+    display: grid;
+    place-items: center;
+
+    color: var(--primary);
+
+    transition:
+      transform 400ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .other-item:hover {
+      color: var(--text);
+    }
+
+    .other-item:hover .other-icon {
+      transform: translateY(-3px);
+    }
+  }
+
+  /* =====================================
+     Responsive
+     ===================================== */
+
+  @media (max-width: 900px) {
+    .support-main {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .support-description {
+      max-width: 65ch;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-index {
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .support-heading {
+      margin-bottom: 1.75rem;
+
+      font-size: clamp(2.8rem, 11vw, 4rem);
+    }
+
+    .support-main {
+      gap: 2.5rem;
+    }
+
+    .resource-panel {
+      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .resource-header h3 {
+      font-size: 0.7rem;
+    }
+
+    .resource-item {
+      grid-template-columns: 40px minmax(0, 1fr) 6px;
+      gap: 0.85rem;
+    }
+
+    .resource-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .resource-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .resource-description {
+      font-size: 0.75rem;
+    }
+
+    .support-platforms {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+
+      margin-top: 2.5rem;
+    }
+
+    .platform-card {
+      min-height: 190px;
+      padding: 1.5rem;
+    }
+
+    .platform-icon {
+      width: 50px;
+      height: 50px;
+    }
+
+    .platform-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .platform-arrow {
+      width: 36px;
+      height: 36px;
+    }
+
+    .platform-top {
+      margin-bottom: 1.75rem;
+    }
+
+    .other-support {
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+    }
+
+    .other-list {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 1.5rem 1rem;
+
+      max-width: 340px;
+      margin-inline: auto;
+    }
+
+    .other-item {
+      flex-direction: column;
+      gap: 0.75rem;
+
+      font-size: 0.8rem;
+    }
+  }
+
+  /* =====================================
+     Accessibility
+     ===================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .resource-item:hover .resource-icon,
+    .platform-card:hover,
+    .platform-card:hover .platform-icon,
+    .platform-card:hover .platform-arrow,
+    .other-item:hover .other-icon {
+      transform: none;
+    }
+  }
+</style>

@@ -1,0 +1,559 @@
+
+---
+import Section from "@/components/ui/Section.astro";
+
+interface Props {
+  repo: string;
+}
+
+const { repo } = Astro.props;
+
+const docs = [
+  {
+    num: "01",
+    title: "Roadmap",
+    href: `${repo}/blob/main/ROADMAP.md`,
+    text: "See where the project is heading.",
+  },
+  {
+    num: "02",
+    title: "Developer Contract",
+    href: `${repo}/blob/main/data/docs/en/DEVELOPER_CONTRACT.md`,
+    text: "The project's philosophy, values, and non-negotiable principles.",
+  },
+  {
+    num: "03",
+    title: "Contributing",
+    href: `${repo}/blob/main/CONTRIBUTING.md`,
+    text: "Contribution procedures and submission requirements.",
+  },
+];
+---
+
+<Section id="contribute">
+  <div class="contribute">
+
+    <div class="section-index">
+      <span>06 / Contribute</span>
+      <span class="index-line" aria-hidden="true"></span>
+    </div>
+
+    <div class="contribute-heading">
+
+      <span class="heading-label">
+        Open-source development
+      </span>
+
+      <h2>
+        Build with<br />
+        <span>purpose.</span>
+      </h2>
+
+      <p>
+        Contributions are welcome, provided they align
+        with the project's philosophy, principles,
+        and technical direction.
+      </p>
+
+    </div>
+
+    <div class="guidelines">
+
+      <div class="guidelines-icon" aria-hidden="true">
+        <svg
+          width="26"
+          height="26"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 7v14" />
+          <path d="M3 3h4a5 5 0 0 1 5 5 5 5 0 0 1 5-5h4v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3Z" />
+        </svg>
+      </div>
+
+      <div class="guidelines-content">
+
+        <h3>Before contributing</h3>
+
+        <p>
+          Please read the
+          <a href={`${repo}/blob/main/data/docs/en/DEVELOPER_CONTRACT.md`}>
+            Developer Contract
+          </a>
+          and
+          <a href={`${repo}/blob/main/data/docs/en/CONTRIBUTOR_GUIDELINES.md`}>
+            Contributor Guidelines
+          </a>
+          first.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="document-list">
+
+      {
+        docs.map((doc) => (
+          <a
+            class="document"
+            href={doc.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+
+            <span class="document-number">
+              {doc.num}
+            </span>
+
+            <span class="document-icon" aria-hidden="true">
+
+              <svg
+                width="25"
+                height="25"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 3h8l5 5v13H6Z" />
+                <path d="M14 3v6h5M9 13h7M9 17h7" />
+              </svg>
+
+            </span>
+
+            <h3>{doc.title}</h3>
+
+            <p>{doc.text}</p>
+
+            <span class="document-arrow" aria-hidden="true">
+
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
+
+            </span>
+
+            <span class="sr-only">
+              (opens in a new tab)
+            </span>
+
+          </a>
+        ))
+      }
+
+    </div>
+
+    <div class="contribute-closing">
+
+      <h3>Every contribution starts somewhere.</h3>
+
+      <p>
+        Found a bug or have an idea?
+        Open an issue and share your feedback.
+      </p>
+
+      <a
+        class="issue-link"
+        href={`${repo}/issues`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open a GitHub issue
+
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7M7 7h10v10" />
+        </svg>
+
+        <span class="sr-only">(opens in a new tab)</span>
+      </a>
+
+    </div>
+
+  </div>
+</Section>
+
+<style>
+  .contribute {
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .section-index {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+
+    color: var(--primary);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .index-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .contribute-heading {
+    max-width: 780px;
+    margin: 0 auto 4rem;
+    text-align: center;
+  }
+
+  .heading-label {
+    display: block;
+    margin-bottom: 1.5rem;
+
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  h2 {
+    margin-bottom: 2rem;
+
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.065em;
+  }
+
+  h2 span {
+    color: var(--primary);
+  }
+
+  .contribute-heading p {
+    max-width: 52ch;
+    margin: 0 auto;
+
+    color: var(--muted);
+
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.85;
+  }
+
+  .guidelines {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+
+    padding: clamp(1.5rem, 3vw, 2rem);
+    margin-bottom: 2.5rem;
+
+    background: var(--accent-bg);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .guidelines-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    color: var(--primary);
+    background: var(--surface);
+    border-radius: var(--radius-md);
+  }
+
+  .guidelines-content h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  .guidelines-content p {
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .guidelines-content a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .document-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .document {
+    display: grid;
+
+    grid-template-columns:
+      30px
+      52px
+      minmax(0, 1fr)
+      minmax(0, 1.2fr)
+      42px;
+
+    align-items: center;
+    gap: 1.5rem;
+
+    padding-block: 2rem;
+
+    color: var(--text);
+
+    border-bottom: 1px solid var(--border);
+
+    transition: background var(--duration-normal);
+  }
+
+  .document-number {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .document-icon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    color: var(--primary);
+    background: var(--bg-alt);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .document h3 {
+    margin: 0;
+
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    letter-spacing: -0.035em;
+  }
+
+  .document p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+
+  .document-arrow {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    transition:
+      color var(--duration-normal),
+      background var(--duration-normal),
+      border-color var(--duration-normal),
+      transform 400ms var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .document:hover {
+      color: var(--text);
+    }
+
+    .document:hover h3 {
+      color: var(--primary);
+    }
+
+    .document:hover .document-arrow {
+      color: var(--on-primary);
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: rotate(8deg);
+    }
+  }
+
+  .contribute-closing {
+    max-width: 650px;
+    margin: clamp(4rem, 8vw, 7rem) auto 0;
+
+    text-align: center;
+  }
+
+  .contribute-closing h3 {
+    margin-bottom: 1rem;
+
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    letter-spacing: -0.045em;
+
+    text-wrap: balance;
+  }
+
+  .contribute-closing p {
+    color: var(--muted);
+  }
+
+  .issue-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+
+    min-height: 48px;
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+
+    color: var(--bg);
+    background: var(--text);
+
+    border-radius: var(--radius-full);
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    transition:
+      background var(--duration-normal),
+      color var(--duration-normal);
+  }
+
+  .issue-link:hover {
+    color: var(--on-primary);
+    background: var(--primary);
+  }
+
+  @media (max-width: 820px) {
+    .document {
+      grid-template-columns:
+        24px
+        44px
+        minmax(0, 1fr)
+        36px;
+
+      gap: 0.75rem 1rem;
+    }
+
+    .document-number {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .document-icon {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: start;
+
+      width: 44px;
+      height: 44px;
+    }
+
+    .document h3 {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .document p {
+      grid-column: 3;
+      grid-row: 2;
+    }
+
+    .document-arrow {
+      grid-column: 4;
+      grid-row: 1 / 3;
+
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-index {
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: clamp(3rem, 12vw, 4.5rem);
+    }
+
+    .guidelines {
+      gap: 0.85rem;
+      padding: 1.25rem;
+    }
+
+    .guidelines-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .document {
+      grid-template-columns: 38px minmax(0, 1fr) 32px;
+      gap: 0.65rem;
+      padding-block: 1.5rem;
+    }
+
+    .document-number {
+      display: none;
+    }
+
+    .document-icon {
+      grid-column: 1;
+
+      width: 38px;
+      height: 38px;
+    }
+
+    .document h3,
+    .document p {
+      grid-column: 2;
+    }
+
+    .document h3 {
+      font-size: 1.25rem;
+    }
+
+    .document-arrow {
+      grid-column: 3;
+
+      width: 32px;
+      height: 32px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .document:hover .document-arrow {
+      transform: none;
+    }
+  }
+</style>

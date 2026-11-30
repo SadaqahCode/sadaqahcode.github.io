@@ -1,33 +1,957 @@
+
 ---
 import Section from "@/components/ui/Section.astro";
+
+const roles = [
+  {
+    num: "01",
+    label: "Development",
+    title: "FlagoDNA",
+    description:
+      "Leads technical development and maintenance.",
+  },
+  {
+    num: "02",
+    label: "Mission",
+    title: "Sadaqah Code",
+    description:
+      "Carries the mission and guiding principles.",
+  },
+  {
+    num: "03",
+    label: "Collaboration",
+    title: "The community",
+    description:
+      "Contributes, collaborates, and benefits.",
+  },
+];
 ---
 
-<Section id="team" containerClass="split">
-  <div>
-    <h2>Who we are</h2>
-    <p>
-      Sadaqah Code was founded and is maintained by the
-      <a href="https://flagodna.com">FlagoDNA team</a>, which leads the
-      technical development and stewardship of the initiative.
-    </p>
-    <p>
-      Sadaqah Code provides the open-source identity, mission, and
-      principles that guide this work. The community is welcome to
-      contribute, collaborate, and benefit from the projects.
-    </p>
+<Section id="team">
+  <div class="team">
+
+    <!-- Section index -->
+
+    <div class="section-index">
+      <span>04 / Who we are</span>
+      <span class="index-line" aria-hidden="true"></span>
+    </div>
+
+    <!-- Main composition -->
+
+    <div class="team-main">
+
+      <div class="team-copy">
+
+        <h2 class="team-heading">
+          Who<br />
+          <span>we are.</span>
+        </h2>
+
+        <div class="team-description">
+          <p>
+            Sadaqah Code was founded and is maintained
+            by the {" "}
+            <a href="https://flagodna.com">
+              FlagoDNA team
+            </a>, which leads the technical development
+            and stewardship of the initiative.
+          </p>
+
+          <p>
+            Sadaqah Code provides the open-source
+            identity, mission, and principles that
+            guide this work. The community is welcome
+            to contribute, collaborate, and benefit
+            from the projects.
+          </p>
+        </div>
+
+        <a
+          class="team-link"
+          href="https://flagodna.com"
+        >
+          <span>Meet FlagoDNA</span>
+
+          <span class="link-icon">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </span>
+        </a>
+
+      </div>
+
+      <!-- Ecosystem visualization -->
+
+      <div
+        class="ecosystem"
+        aria-hidden="true"
+      >
+
+        <div class="ecosystem-header">
+          <span class="ecosystem-dot"></span>
+          <span>Our ecosystem</span>
+        </div>
+
+        <div class="network">
+
+          <!-- Decorative background -->
+
+          <div class="network-rings">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <!-- FlagoDNA -->
+
+          <div class="network-node node-flagodna">
+
+            <div class="node-icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m8 6-6 6 6 6" />
+                <path d="m16 6 6 6-6 6" />
+                <path d="m14 4-4 16" />
+              </svg>
+            </div>
+
+            <div class="node-content">
+              <span class="node-title">
+                FlagoDNA
+              </span>
+              <span class="node-caption">
+                Development &amp; maintenance
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Connection -->
+
+          <div class="connection">
+            <span class="connection-track"></span>
+            <span class="connection-signal"></span>
+          </div>
+
+          <!-- Sadaqah Code -->
+
+          <div class="network-node node-sadaqah">
+
+            <div class="node-icon">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m12 2 10 10-10 10L2 12Z" />
+                <path d="m12 7 5 5-5 5-5-5Z" />
+                <circle cx="12" cy="12" r="1" />
+              </svg>
+            </div>
+
+            <div class="node-content">
+              <span class="node-title">
+                Sadaqah Code
+              </span>
+              <span class="node-caption">
+                Identity, mission &amp; principles
+              </span>
+            </div>
+
+          </div>
+
+          <!-- Connection -->
+
+          <div class="connection connection-community">
+            <span class="connection-track"></span>
+            <span class="connection-signal"></span>
+          </div>
+
+          <!-- Community -->
+
+          <div class="network-node node-community">
+
+            <div class="node-icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="5" r="3" />
+                <circle cx="5" cy="18" r="3" />
+                <circle cx="19" cy="18" r="3" />
+                <path d="m10 8-4 7M14 8l4 7M8 18h8" />
+              </svg>
+            </div>
+
+            <div class="node-content">
+              <span class="node-title">
+                Community
+              </span>
+              <span class="node-caption">
+                Contribution &amp; collaboration
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="ecosystem-footer">
+          <span>Connected by purpose</span>
+          <span>01 — 03</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Roles -->
+
+    <div class="team-roles">
+
+      {
+        roles.map((role) => (
+          <article class="role">
+
+            <div class="role-meta">
+              <span>{role.num}</span>
+              <span class="role-divider"></span>
+              <span>{role.label}</span>
+            </div>
+
+            <h3>{role.title}</h3>
+
+            <p>{role.description}</p>
+
+          </article>
+        ))
+      }
+
+    </div>
+
   </div>
-  <ol class="steps">
-    <li>
-      <strong>FlagoDNA</strong> leads technical development and
-      maintenance.
-    </li>
-    <li>
-      <strong>Sadaqah Code</strong> carries the mission and guiding
-      principles.
-    </li>
-    <li>
-      <strong>The community</strong> contributes, collaborates, and
-      benefits.
-    </li>
-  </ol>
 </Section>
+
+<style>
+  /* =====================================
+     Section foundation
+     ===================================== */
+
+  .team {
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .section-index {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+
+    color: var(--primary);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .index-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* =====================================
+     Main layout
+     ===================================== */
+
+  .team-main {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .team-copy {
+    min-width: 0;
+  }
+
+  .team-heading {
+    margin-bottom: 2.5rem;
+
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.065em;
+  }
+
+  .team-heading span {
+    color: var(--primary);
+  }
+
+  .team-description {
+    max-width: 54ch;
+  }
+
+  .team-description p {
+    color: var(--muted);
+
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .team-description a {
+    color: var(--text);
+    font-weight: 550;
+
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 4px;
+
+    transition:
+      color var(--duration-normal),
+      text-decoration-color var(--duration-normal);
+  }
+
+  .team-description a:hover {
+    color: var(--primary);
+    text-decoration-color: var(--primary);
+  }
+
+  /* =====================================
+     FlagoDNA link
+     ===================================== */
+
+  .team-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+
+    margin-top: 1rem;
+
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    transition: color var(--duration-normal);
+  }
+
+  .link-icon {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    color: var(--primary);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    transition:
+      background var(--duration-normal),
+      color var(--duration-normal),
+      border-color var(--duration-normal),
+      transform 400ms var(--ease-out);
+  }
+
+  .team-link:hover {
+    color: var(--primary);
+  }
+
+  .team-link:hover .link-icon {
+    color: var(--on-primary);
+    background: var(--primary);
+    border-color: var(--primary);
+
+    transform: rotate(8deg);
+  }
+
+  /* =====================================
+     Ecosystem panel
+     ===================================== */
+
+  .ecosystem {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+  }
+
+  .ecosystem::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+      radial-gradient(
+        var(--muted) 0.65px,
+        transparent 0.65px
+      );
+
+    background-size: 18px 18px;
+    opacity: 0.12;
+
+    mask-image:
+      radial-gradient(
+        ellipse at center,
+        black 15%,
+        transparent 80%
+      );
+
+    pointer-events: none;
+  }
+
+  .ecosystem-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .ecosystem-dot {
+    width: 6px;
+    height: 6px;
+
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  /* =====================================
+     Network layout
+     ===================================== */
+
+  .network {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-block: 3rem;
+  }
+
+  .network-rings {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    display: grid;
+    place-items: center;
+
+    pointer-events: none;
+  }
+
+  .network-rings span {
+    position: absolute;
+
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+  }
+
+  .network-rings span:nth-child(2) {
+    width: min(85%, 280px);
+
+    border-color:
+      color-mix(
+        in srgb,
+        var(--primary) 18%,
+        var(--border)
+      );
+  }
+
+  .network-rings span:nth-child(3) {
+    width: min(65%, 220px);
+    border-style: dashed;
+  }
+
+  /* =====================================
+     Network nodes
+     ===================================== */
+
+  .network-node {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    width: min(100%, 280px);
+    padding: 1rem 1.25rem;
+
+    color: var(--text);
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+
+    transition:
+      transform 500ms var(--ease-out),
+      border-color 350ms ease,
+      box-shadow 350ms ease;
+  }
+
+  .node-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--primary);
+    background: var(--accent-bg);
+
+    border-radius: var(--radius-sm);
+  }
+
+  .node-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    min-width: 0;
+  }
+
+  .node-title {
+    font-size: 1rem;
+    font-weight: 550;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+  }
+
+  .node-caption {
+    color: var(--muted);
+
+    font-size: 0.7rem;
+    line-height: 1.5;
+  }
+
+  /* Primary node */
+
+  .node-sadaqah {
+    width: min(100%, 320px);
+    padding: 1.35rem 1.5rem;
+
+    background: var(--primary);
+    color: var(--on-primary);
+
+    border-color: var(--primary);
+    border-radius: var(--radius-lg);
+
+    box-shadow:
+      0 12px 35px
+      color-mix(
+        in srgb,
+        var(--primary) 18%,
+        transparent
+      );
+  }
+
+  .node-sadaqah .node-icon {
+    width: 48px;
+    height: 48px;
+
+    background:
+      color-mix(
+        in srgb,
+        var(--on-primary) 12%,
+        transparent
+      );
+
+    color: var(--on-primary);
+  }
+
+  .node-sadaqah .node-title {
+    font-size: 1.2rem;
+  }
+
+  .node-sadaqah .node-caption {
+    color: var(--on-primary);
+    opacity: 0.88;
+  }
+
+  /* =====================================
+     Animated connections
+     ===================================== */
+
+  .connection {
+    position: relative;
+
+    width: 2px;
+    height: 55px;
+
+    overflow: hidden;
+  }
+
+  .connection-track {
+    position: absolute;
+    inset: 0;
+
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        var(--primary) 0,
+        var(--primary) 4px,
+        transparent 4px,
+        transparent 9px
+      );
+
+    opacity: 0.3;
+  }
+
+  .connection-signal {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 2px;
+    height: 18px;
+
+    background:
+      linear-gradient(
+        to bottom,
+        transparent,
+        var(--primary)
+      );
+
+    border-radius: 2px;
+
+    animation: signal-flow 3s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .connection-community .connection-signal {
+    animation-delay: -1.5s;
+  }
+
+  .ecosystem.is-in-view .connection-signal {
+    animation-play-state: running;
+  }
+
+  @keyframes signal-flow {
+    from {
+      transform: translateY(-18px);
+    }
+
+    to {
+      transform: translateY(55px);
+    }
+  }
+
+  /* =====================================
+     Ecosystem micro-interactions
+     ===================================== */
+
+  @media (hover: hover) {
+    .network-node:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .node-sadaqah:hover {
+      transform: scale(1.025);
+    }
+  }
+
+  .ecosystem-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    padding-top: 1rem;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* =====================================
+     Team roles
+     ===================================== */
+
+  .team-roles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    margin-top: clamp(4rem, 8vw, 7rem);
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .role {
+    position: relative;
+    min-width: 0;
+
+    padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  .role:first-child {
+    padding-left: 0;
+  }
+
+  .role:last-child {
+    padding-right: 0;
+  }
+
+  .role + .role {
+    border-left: 1px solid var(--border);
+  }
+
+  .role-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    margin-bottom: 1.75rem;
+
+    color: var(--primary);
+
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .role-divider {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 1px;
+    background: var(--primary);
+    opacity: 0.5;
+  }
+
+  .role h3 {
+    margin-bottom: 0.75rem;
+
+    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+
+    transition: color var(--duration-normal);
+  }
+
+  .role p {
+    max-width: 36ch;
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  @media (hover: hover) {
+    .role:hover h3 {
+      color: var(--primary);
+    }
+  }
+
+  /* =====================================
+     Responsive
+     ===================================== */
+
+  @media (max-width: 900px) {
+    .team-main {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .team-description {
+      max-width: 65ch;
+    }
+
+    .ecosystem {
+      width: 100%;
+      max-width: 640px;
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-index {
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .team-heading {
+      margin-bottom: 1.75rem;
+      font-size: clamp(2.8rem, 11vw, 4rem);
+    }
+
+    .team-main {
+      gap: 2.5rem;
+    }
+
+    .ecosystem {
+      padding: 1.25rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .network {
+      padding-block: 2.5rem;
+    }
+
+    .network-node {
+      padding: 0.85rem 1rem;
+    }
+
+    .node-sadaqah {
+      padding: 1.15rem 1rem;
+    }
+
+    .node-title {
+      font-size: 0.95rem;
+    }
+
+    .node-sadaqah .node-title {
+      font-size: 1.1rem;
+    }
+
+    .node-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .node-sadaqah .node-icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .ecosystem-footer {
+      font-size: 0.55rem;
+    }
+
+    .team-roles {
+      grid-template-columns: 1fr;
+      margin-top: 3.5rem;
+    }
+
+    .role,
+    .role:first-child,
+    .role:last-child {
+      padding: 1.75rem 0;
+    }
+
+    .role + .role {
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .role-meta {
+      margin-bottom: 1rem;
+    }
+  }
+
+  /* =====================================
+     Accessibility
+     ===================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .connection-signal {
+      animation: none;
+      display: none;
+    }
+
+    .network-node:hover,
+    .node-sadaqah:hover,
+    .team-link:hover .link-icon {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const ecosystem = document.querySelector(
+    "#team .ecosystem"
+  );
+
+  if (ecosystem && "IntersectionObserver" in window) {
+    let inView = false;
+
+    function syncAnimation() {
+      ecosystem?.classList.toggle(
+        "is-in-view",
+        inView && !document.hidden
+      );
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        syncAnimation();
+      },
+      {
+        threshold: 0.1,
+      }
+    );
+
+    observer.observe(ecosystem);
+
+    document.addEventListener(
+      "visibilitychange",
+      syncAnimation
+    );
+  }
+</script>

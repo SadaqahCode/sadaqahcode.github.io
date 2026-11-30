@@ -1,16 +1,40 @@
+
 ---
 interface Props {
-  id: string;
+  id?: string;
   alt?: boolean;
-  /** class untuk div pembungkus, selain "container" */
   containerClass?: string;
+  class?: string;
 }
 
-const { id, alt = false, containerClass } = Astro.props;
+const {
+  id,
+  alt = false,
+  containerClass = "",
+  class: className = "",
+} = Astro.props;
 ---
 
-<section id={id} class:list={["section", { alt }]}>
+<section
+  id={id}
+  class:list={[
+    "section",
+    { alt },
+    className,
+  ]}
+>
   <div class:list={["container", containerClass]}>
     <slot />
   </div>
 </section>
+
+<style>
+  .section {
+    padding-block: var(--section-space);
+    background: var(--bg);
+  }
+
+  .section.alt {
+    background: var(--bg-alt);
+  }
+</style>

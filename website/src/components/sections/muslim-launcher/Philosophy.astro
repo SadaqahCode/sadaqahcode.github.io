@@ -1,0 +1,167 @@
+
+---
+import Section from "@/components/ui/Section.astro";
+---
+
+<Section id="philosophy" alt>
+  <div class="philosophy">
+
+    <div class="section-index">
+      <span>01 / Philosophy</span>
+      <span class="index-line" aria-hidden="true"></span>
+    </div>
+
+    <div class="philosophy-content">
+
+      <span class="philosophy-label">
+        Technology with intention
+      </span>
+
+      <h2>
+        The phone is<br />
+        an <em>amanah.</em>
+      </h2>
+
+      <div class="description">
+
+        <p>
+          Smartphones have become part of everyday life.
+          We use them for communication, work, learning,
+          entertainment, and countless other activities.
+          But convenience does not always mean benefit.
+        </p>
+
+        <p>
+          Muslim Launcher encourages you to be more
+          conscious of what you access, why you access
+          it, and how you spend your attention.
+        </p>
+
+      </div>
+
+      <div class="philosophy-quote">
+
+        <span class="quote-line" aria-hidden="true"></span>
+
+        <p>
+          The goal is not to eliminate technology,
+          but to put it in its proper place.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+</Section>
+
+<style>
+  .philosophy {
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .section-index {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+
+    color: var(--primary);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .index-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .philosophy-content {
+    max-width: 880px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .philosophy-label {
+    display: block;
+    margin-bottom: 1.5rem;
+
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  h2 {
+    margin-bottom: 2.5rem;
+
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.065em;
+  }
+
+  h2 em {
+    color: var(--primary);
+    font-style: normal;
+  }
+
+  .description {
+    max-width: 60ch;
+    margin-inline: auto;
+  }
+
+  .description p {
+    color: var(--muted);
+
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.9;
+
+    text-wrap: pretty;
+  }
+
+  .philosophy-quote {
+    max-width: 680px;
+    margin: clamp(3rem, 6vw, 5rem) auto 0;
+  }
+
+  .quote-line {
+    display: block;
+
+    width: 40px;
+    height: 2px;
+
+    margin: 0 auto 2rem;
+
+    background: var(--primary);
+  }
+
+  .philosophy-quote p {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+
+    text-wrap: balance;
+  }
+
+  @media (max-width: 640px) {
+    .section-index {
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: clamp(2.8rem, 12vw, 4.5rem);
+      margin-bottom: 2rem;
+    }
+  }
+</style>

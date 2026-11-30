@@ -1,23 +1,537 @@
+
 ---
 import ButtonLink from "@/components/ui/ButtonLink.astro";
 ---
 
 <section class="hero" id="top">
-  <div class="container">
-    <p class="eyebrow">Bismillah</p>
-    <h1>Code for the Ummah.<br />Charity for eternity.</h1>
-    <p class="lead">
-      Building free, accessible Islamic technology through open-source
-      collaboration.
+  <div class="container hero-content">
+
+    <div class="hero-intro">
+      <p class="hero-eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        Bismillah
+      </p>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="title-line">
+        <span>Code for the Ummah.</span>
+      </span>
+      <span class="title-line">
+        <span class="title-accent">Charity for eternity.</span>
+      </span>
+    </h1>
+
+    <p class="hero-description">
+      Building free, accessible Islamic technology through
+      open-source collaboration.
     </p>
-    <p class="note">Open source. Community-driven. Ethically grounded.</p>
-    <div class="actions">
+
+    <div class="actions hero-actions">
       <ButtonLink href="https://github.com/SadaqahCode" blank>
         Explore our projects
+        <span aria-hidden="true">↗</span>
       </ButtonLink>
-      <ButtonLink href="https://discord.gg/u5s8cJFVuA" variant="ghost" blank>
+
+      <ButtonLink
+        href="https://discord.gg/u5s8cJFVuA"
+        variant="ghost"
+        blank
+      >
         Join the community
       </ButtonLink>
     </div>
+
+    <div class="hero-art" aria-hidden="true">
+      <canvas id="hero-particles"></canvas>
+    </div>
+
+    <div class="hero-values">
+      <span>Open source</span>
+      <span class="separator"></span>
+      <span>Community-driven</span>
+      <span class="separator"></span>
+      <span>Ethically grounded</span>
+    </div>
+
+    <a
+      class="scroll-indicator"
+      href="#core-value"
+      aria-label="Discover our core value"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 4v16M5 13l7 7 7-7" />
+      </svg>
+    </a>
+
   </div>
 </section>
+
+<style>
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: calc(100svh - var(--header-height));
+    padding: clamp(4rem, 7vw, 7rem) 0 1.5rem;
+
+    background: var(--bg);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+}
+
+.hero-content {
+    position: relative;
+    width: min(
+        1440px,
+        calc(100% - var(--container-gutter) * 2)
+    );
+    margin-inline: auto;
+}
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 1.75rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+  }
+
+  .status-dot {
+    position: relative;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .status-dot::after {
+    content: "";
+    position: absolute;
+    inset: -5px;
+    border: 1px solid var(--primary);
+    border-radius: inherit;
+    animation: pulse 3s ease-out infinite;
+  }
+
+  .hero-title {
+    margin: 0 auto;
+    font-size: clamp(2.5rem, 7vw, 6.5rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.06em;
+  }
+
+  .title-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+  }
+
+  .title-line > span {
+    display: block;
+    animation: title-reveal 1.1s
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .title-line:nth-child(2) > span {
+    animation-delay: 140ms;
+  }
+
+  .title-accent {
+    color: var(--primary);
+  }
+
+  .hero-description {
+    max-width: 48ch;
+    margin: 1.5rem auto 2rem;
+    color: var(--muted);
+    font-size: clamp(1rem, 1.5vw, 1.2rem);
+    line-height: 1.75;
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    justify-content: center;
+    margin: 0;
+  }
+
+  .hero-intro,
+  .hero-description,
+  .hero-actions {
+    animation: fade-up 1s
+      cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-description {
+    animation-delay: 240ms;
+  }
+
+  .hero-actions {
+    animation-delay: 360ms;
+  }
+
+  .hero-art {
+    position: relative;
+    width: 100%;
+    height: clamp(180px, 25vw, 350px);
+    margin: 0.5rem auto 0;
+    animation: art-reveal 1.8s ease both;
+  }
+
+  .hero-art canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    animation: fade-up 1s ease 500ms both;
+  }
+
+  .separator {
+    width: 3px;
+    height: 3px;
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  .scroll-indicator {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin: 2rem auto 0;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    transition:
+      color 250ms ease,
+      border-color 250ms ease,
+      transform 250ms ease;
+  }
+
+  .scroll-indicator:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(4px);
+  }
+
+  @keyframes title-reveal {
+    from {
+      transform: translateY(115%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      transform: translateY(18px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes art-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes pulse {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.8;
+    }
+    75%, 100% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      min-height: calc(100svh - 64px);
+      padding-top: 4rem;
+    }
+
+    .hero .hero-title {
+      font-size: clamp(2.35rem, 8.5vw, 3.5rem);
+      letter-spacing: -0.055em;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-description {
+      max-width: 34ch;
+    }
+
+    .hero-art {
+      height: 210px;
+    }
+
+    .hero-values {
+      gap: 0.55rem;
+      font-size: 0.7rem;
+    }
+
+    .scroll-indicator {
+      margin-top: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero *,
+    .hero *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  function initParticles() {
+    const canvas =
+      document.querySelector<HTMLCanvasElement>(
+        "#hero-particles"
+      );
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) return;
+
+    const motion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    const colorScheme = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    );
+
+    let width = 0;
+    let height = 0;
+    let frame = 0;
+    let visible = true;
+    let time = 0;
+    let particleColor = "#168569";
+
+    const mouse = {
+      x: -9999,
+      y: -9999,
+      active: false,
+    };
+
+    const particles = Array.from(
+      { length: 2000 },
+      (_, i) => ({
+        angle: i * 2.399963229728653,
+        radius: Math.sqrt((i + 0.5) / 2000),
+        size: 0.45 + (i % 7) * 0.13,
+        seed: i * 0.37,
+      })
+    );
+
+    function updateColor() {
+      particleColor =
+        getComputedStyle(canvas!)
+          .getPropertyValue("--primary")
+          .trim() || "#168569";
+    }
+
+    function resize() {
+      const rect = canvas!.getBoundingClientRect();
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        2
+      );
+
+      width = rect.width;
+      height = rect.height;
+
+      canvas!.width = Math.round(width * dpr);
+      canvas!.height = Math.round(height * dpr);
+
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      draw(time);
+    }
+
+    function draw(t: number) {
+      ctx!.clearRect(0, 0, width, height);
+
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const radiusX = Math.min(width * 0.46, 560);
+      const radiusY = height * 0.29;
+
+      const count =
+        width < 640 ? 850 : particles.length;
+
+      ctx!.fillStyle = particleColor;
+
+      for (let i = 0; i < count; i++) {
+        const index = Math.floor(
+          (i / count) * particles.length
+        );
+
+        const p = particles[index];
+
+        const angle = p.angle + t * 0.065;
+
+        const wave = Math.sin(
+          p.radius * 18 - t * 1.6 + angle * 2
+        );
+
+        const radius =
+          p.radius * (1 + wave * 0.045);
+
+        let x =
+          centerX +
+          Math.cos(angle) * radius * radiusX;
+
+        let y =
+          centerY +
+          Math.sin(angle) * radius * radiusY +
+          wave * height * 0.075;
+
+        if (mouse.active && !motion.matches) {
+          const dx = x - mouse.x;
+          const dy = y - mouse.y;
+          const distance = Math.hypot(dx, dy);
+          const reach = 100;
+
+          if (distance < reach && distance > 0) {
+            const force =
+              Math.pow(1 - distance / reach, 2) * 45;
+
+            x += (dx / distance) * force;
+            y += (dy / distance) * force;
+          }
+        }
+
+        ctx!.globalAlpha =
+          0.13 +
+          (1 - p.radius) * 0.45 +
+          (wave + 1) * 0.08;
+
+        ctx!.beginPath();
+        ctx!.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx!.fill();
+      }
+
+      ctx!.globalAlpha = 1;
+    }
+
+    function animate(timestamp: number) {
+      frame = 0;
+
+      if (
+        !visible ||
+        document.hidden ||
+        motion.matches
+      ) return;
+
+      time = timestamp * 0.001;
+
+      draw(time);
+
+      frame = requestAnimationFrame(animate);
+    }
+
+    function syncAnimation() {
+      if (frame) cancelAnimationFrame(frame);
+
+      frame = 0;
+
+      if (
+        visible &&
+        !document.hidden &&
+        !motion.matches
+      ) {
+        frame = requestAnimationFrame(animate);
+      } else {
+        draw(time);
+      }
+    }
+
+    canvas.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch") return;
+
+      const rect = canvas.getBoundingClientRect();
+
+      mouse.x = event.clientX - rect.left;
+      mouse.y = event.clientY - rect.top;
+      mouse.active = true;
+    });
+
+    canvas.addEventListener("pointerleave", () => {
+      mouse.active = false;
+    });
+
+    const resizeObserver = new ResizeObserver(resize);
+
+    resizeObserver.observe(canvas);
+
+    const visibilityObserver = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        syncAnimation();
+      }
+    );
+
+    visibilityObserver.observe(canvas);
+
+    motion.addEventListener("change", syncAnimation);
+
+    colorScheme.addEventListener("change", () => {
+      updateColor();
+      draw(time);
+    });
+
+    document.addEventListener(
+      "visibilitychange",
+      syncAnimation
+    );
+
+    updateColor();
+    resize();
+    syncAnimation();
+  }
+
+  initParticles();
+</script>

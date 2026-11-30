@@ -1,36 +1,711 @@
+
 ---
 import Section from "@/components/ui/Section.astro";
+
+const contributions = [
+  {
+    number: "01",
+    title: "Build useful tools",
+    description:
+      "Build useful tools that people can continue to use.",
+    icon: "code",
+  },
+  {
+    number: "02",
+    title: "Share knowledge",
+    description:
+      "Share knowledge that others can learn from and build upon.",
+    icon: "book",
+  },
+  {
+    number: "03",
+    title: "Open collaboration",
+    description:
+      "Make software open to improvement and collaboration.",
+    icon: "branch",
+  },
+];
 ---
 
-<Section id="about" containerClass="split">
-  <div>
-    <h2>What is Sadaqah Code?</h2>
-    <p>
-      <strong>Sadaqah Code</strong> is an Islamic open-source initiative
-      dedicated to building high-quality, free, and accessible digital
-      tools for Muslims worldwide.
-    </p>
-    <p>
-      We believe technology should serve people, not exploit them. Our
-      mission is to create software that brings real benefit to the
-      Muslim community while remaining transparent, accessible, and
-      grounded in Islamic values.
-    </p>
-  </div>
-  <div class="card accent">
-    <h3>Why “Sadaqah Code”?</h3>
-    <p>
-      Sadaqah Jariyah is an ongoing charity that continues to benefit
-      others. We see open-source work as one possible means of
-      contributing to lasting benefit.
-    </p>
-    <ul class="checks">
-      <li>Build useful tools that people can continue to use.</li>
-      <li>
-        Share knowledge that others can learn from and build upon.
-      </li>
-      <li>Make software open to improvement and collaboration.</li>
-    </ul>
-    <p class="quote">Code as a means of ongoing charity.</p>
+<Section id="about">
+  <div class="about">
+
+    <!-- Section index -->
+
+    <div class="about-index">
+      <span>02 / About us</span>
+      <span class="index-line" aria-hidden="true"></span>
+    </div>
+
+    <!-- Main composition -->
+
+    <div class="about-main">
+
+      <div class="about-copy">
+
+        <h2 class="about-heading">
+          What is<br />
+          Sadaqah <span>Code?</span>
+        </h2>
+
+        <div class="about-description">
+          <p>
+            <strong>Sadaqah Code</strong> is an Islamic
+            open-source initiative dedicated to building
+            high-quality, free, and accessible digital
+            tools for Muslims worldwide.
+          </p>
+
+          <p>
+            We believe technology should serve people,
+            not exploit them. Our mission is to create
+            software that brings real benefit to the
+            Muslim community while remaining transparent,
+            accessible, and grounded in Islamic values.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Signature visual -->
+
+      <div class="meaning-panel">
+
+        <div class="panel-header">
+          <span class="panel-dot" aria-hidden="true"></span>
+          <span>Why “Sadaqah Code”?</span>
+        </div>
+
+        <div class="meaning-art" aria-hidden="true">
+
+          <svg
+            viewBox="0 0 400 280"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g class="orbit-system">
+
+              {
+                Array.from({ length: 9 }, (_, i) => (
+                  <ellipse
+                    class="orbit"
+                    cx="200"
+                    cy="140"
+                    rx={24 + i * 18}
+                    ry={16 + i * 11}
+                    transform={`rotate(${i * 11} 200 140)`}
+                    style={`--orbit-index: ${i}`}
+                    stroke="currentColor"
+                    stroke-width="0.8"
+                    opacity={0.85 - i * 0.065}
+                  />
+                ))
+              }
+
+              <circle
+                cx="200"
+                cy="140"
+                r="4"
+                fill="currentColor"
+              />
+
+              <g class="orbit-point point-one">
+                <circle
+                  cx="300"
+                  cy="92"
+                  r="3"
+                  fill="currentColor"
+                />
+              </g>
+
+              <g class="orbit-point point-two">
+                <circle
+                  cx="105"
+                  cy="170"
+                  r="2.5"
+                  fill="currentColor"
+                />
+              </g>
+
+            </g>
+          </svg>
+
+          <span class="art-coordinate coordinate-top">
+            01 — ∞
+          </span>
+
+          <span class="art-coordinate coordinate-bottom">
+            CONTINUOUS BENEFIT
+          </span>
+
+        </div>
+
+        <div class="panel-content">
+          <p class="panel-label">
+            Sadaqah Jariyah
+          </p>
+
+          <h3>
+            Code as a means of ongoing charity.
+          </h3>
+
+          <p class="panel-description">
+            Sadaqah Jariyah is an ongoing charity
+            that continues to benefit others. We
+            see open-source work as one possible
+            means of contributing to lasting benefit.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Contribution principles -->
+
+    <div class="contribution-grid">
+
+      {
+        contributions.map((item) => (
+          <article class="contribution-item">
+
+            <div class="contribution-top">
+
+              <svg
+                class="contribution-icon"
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                {
+                  item.icon === "code" && (
+                    <>
+                      <path d="m8 6-6 6 6 6" />
+                      <path d="m16 6 6 6-6 6" />
+                      <path d="m14 4-4 16" />
+                    </>
+                  )
+                }
+
+                {
+                  item.icon === "book" && (
+                    <>
+                      <path d="M12 7v14" />
+                      <path d="M3 3h4a5 5 0 0 1 5 5 5 5 0 0 1 5-5h4v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3Z" />
+                    </>
+                  )
+                }
+
+                {
+                  item.icon === "branch" && (
+                    <>
+                      <circle cx="6" cy="5" r="3" />
+                      <circle cx="6" cy="19" r="3" />
+                      <circle cx="18" cy="6" r="3" />
+                      <path d="M6 8v8" />
+                      <path d="M18 9a9 9 0 0 1-9 9" />
+                    </>
+                  )
+                }
+              </svg>
+
+              <span class="contribution-number">
+                {item.number}
+              </span>
+
+            </div>
+
+            <h3>{item.title}</h3>
+
+            <p>{item.description}</p>
+
+          </article>
+        ))
+      }
+
+    </div>
+
   </div>
 </Section>
+
+<style>
+  /* =====================================
+     Section foundation
+     ===================================== */
+
+  .about {
+    max-width: 1240px;
+    margin-inline: auto;
+  }
+
+  .about-index {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+
+    color: var(--primary);
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .index-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* =====================================
+     Main layout
+     ===================================== */
+
+  .about-main {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .about-copy {
+    min-width: 0;
+  }
+
+  .about-heading {
+    margin-bottom: 2.5rem;
+
+    font-size: clamp(3rem, 6vw, 5.75rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.065em;
+  }
+
+  .about-heading span {
+    color: var(--primary);
+  }
+
+  .about-description {
+    max-width: 54ch;
+  }
+
+  .about-description p {
+    color: var(--muted);
+    font-size: clamp(1rem, 1.4vw, 1.125rem);
+    line-height: 1.85;
+    text-wrap: pretty;
+  }
+
+  .about-description strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .about-description p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* =====================================
+     Meaning panel
+     ===================================== */
+
+  .meaning-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-width: 0;
+    padding: clamp(1.75rem, 4vw, 3rem);
+
+    background: #14251d;
+    color: #edf5ef;
+
+    border: 1px solid #294135;
+    border-radius: var(--radius-xl);
+
+    transition:
+      border-color var(--duration-slow),
+      transform var(--duration-slow) var(--ease-out);
+  }
+
+  .meaning-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+      radial-gradient(
+        ellipse at 50% 35%,
+        rgb(91 184 137 / 0.09),
+        transparent 65%
+      );
+
+    pointer-events: none;
+  }
+
+  .meaning-panel:hover {
+    border-color: #578b6b;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    color: #a5c9b3;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .panel-dot {
+    width: 6px;
+    height: 6px;
+
+    background: #93e4b4;
+    border-radius: 50%;
+
+    box-shadow:
+      0 0 12px rgb(147 228 180 / 0.35);
+  }
+
+  /* =====================================
+     Orbit illustration
+     ===================================== */
+
+  .meaning-art {
+    position: relative;
+
+    margin-block: 1rem;
+
+    color: #8ed8aa;
+  }
+
+  .meaning-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .orbit-system {
+    transform-origin: 200px 140px;
+
+    animation: orbit-rotation 60s linear infinite;
+    animation-play-state: paused;
+
+    transition:
+      color 700ms ease,
+      scale 700ms var(--ease-out);
+  }
+
+  .meaning-panel.is-in-view .orbit-system {
+    animation-play-state: running;
+  }
+
+  .meaning-panel:hover .orbit-system {
+    color: #b4f3cf;
+    scale: 1.04;
+  }
+
+  .orbit-point {
+    transform-origin: 200px 140px;
+  }
+
+  .point-one {
+    animation: orbit-rotation 18s linear infinite;
+    animation-play-state: paused;
+  }
+
+  .point-two {
+    animation: orbit-rotation 24s linear infinite reverse;
+    animation-play-state: paused;
+  }
+
+  .meaning-panel.is-in-view .orbit-point {
+    animation-play-state: running;
+  }
+
+  .art-coordinate {
+    position: absolute;
+
+    color: #92ad9d;
+
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+
+    pointer-events: none;
+  }
+
+  .coordinate-top {
+    top: 1rem;
+    right: 0;
+  }
+
+  .coordinate-bottom {
+    bottom: 0;
+    left: 0;
+  }
+
+  /* =====================================
+     Panel content
+     ===================================== */
+
+  .panel-content {
+    margin-top: 2rem;
+  }
+
+  .panel-label {
+    margin-bottom: 0.85rem;
+
+    color: #91c9a6;
+
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .panel-content h3 {
+    max-width: 18ch;
+    margin-bottom: 1.25rem;
+
+    color: #f2f7f3;
+
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+
+    text-wrap: balance;
+  }
+
+  .panel-description {
+    max-width: 45ch;
+    margin: 0;
+
+    color: #b2c7b9;
+
+    font-size: 0.95rem;
+    line-height: 1.8;
+    text-wrap: pretty;
+  }
+
+  /* =====================================
+     Contribution grid
+     ===================================== */
+
+  .contribution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    margin-top: clamp(4rem, 8vw, 7rem);
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contribution-item {
+    min-width: 0;
+    padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+
+    transition:
+      background var(--duration-normal);
+  }
+
+  .contribution-item:first-child {
+    padding-left: 0;
+  }
+
+  .contribution-item:last-child {
+    padding-right: 0;
+  }
+
+  .contribution-item + .contribution-item {
+    border-left: 1px solid var(--border);
+  }
+
+  .contribution-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 2rem;
+  }
+
+  .contribution-icon {
+    color: var(--primary);
+
+    transition:
+      transform 400ms var(--ease-out);
+  }
+
+  .contribution-number {
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .contribution-item h3 {
+    margin-bottom: 0.75rem;
+
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  .contribution-item p {
+    max-width: 36ch;
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  @media (hover: hover) {
+    .contribution-item:hover .contribution-icon {
+      transform: translateY(-5px);
+    }
+  }
+
+  /* =====================================
+     Animation
+     ===================================== */
+
+  @keyframes orbit-rotation {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* =====================================
+     Responsive
+     ===================================== */
+
+  @media (max-width: 900px) {
+    .about-main {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .about-heading {
+      font-size: clamp(3rem, 8vw, 5rem);
+    }
+
+    .about-description {
+      max-width: 65ch;
+    }
+
+    .meaning-art {
+      max-width: 500px;
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-index {
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .about-heading {
+      font-size: clamp(2.8rem, 11vw, 4rem);
+      margin-bottom: 1.75rem;
+    }
+
+    .about-main {
+      gap: 2.5rem;
+    }
+
+    .meaning-panel {
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .contribution-grid {
+      grid-template-columns: 1fr;
+      margin-top: 3rem;
+    }
+
+    .contribution-item,
+    .contribution-item:first-child,
+    .contribution-item:last-child {
+      padding: 1.75rem 0;
+    }
+
+    .contribution-item + .contribution-item {
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .contribution-top {
+      margin-bottom: 1.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit-system,
+    .orbit-point {
+      animation: none;
+    }
+
+    .meaning-panel:hover .orbit-system {
+      scale: 1;
+    }
+  }
+</style>
+
+<script>
+  const panels = document.querySelectorAll(
+    ".meaning-panel"
+  );
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle(
+            "is-in-view",
+            entry.isIntersecting && !document.hidden
+          );
+        });
+      },
+      {
+        threshold: 0.05,
+      }
+    );
+
+    panels.forEach((panel) => {
+      observer.observe(panel);
+    });
+
+    document.addEventListener(
+      "visibilitychange",
+      () => {
+        panels.forEach((panel) => {
+          panel.classList.remove("is-in-view");
+
+          if (!document.hidden) {
+            observer.unobserve(panel);
+            observer.observe(panel);
+          }
+        });
+      }
+    );
+  }
+</script>

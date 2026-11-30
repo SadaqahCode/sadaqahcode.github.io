@@ -1,6 +1,12 @@
+
 ---
+import ThemeToggle from "@/components/ui/ThemeToggle.astro";
+
 interface Props {
-  links?: { href: string; label: string }[];
+  links?: {
+    href: string;
+    label: string;
+  }[];
 }
 
 const {
@@ -14,77 +20,972 @@ const {
 } = Astro.props;
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="container nav">
-    <a class="brand" href="/#top" aria-label="Sadaqah Code home">
+
+    <!-- Brand -->
+
+    <a
+      class="brand"
+      href="/#top"
+      aria-label="Sadaqah Code home"
+    >
       Sadaqah<span>Code</span>
     </a>
 
-    <nav class="nav-desktop" aria-label="Main navigation">
-      {links.map(({ href, label }) => <a href={href}>{label}</a>)}
+    <!-- Desktop navigation -->
+
+    <nav
+      class="nav-desktop"
+      aria-label="Main navigation"
+    >
+      {
+        links.map(({ href, label }) => (
+          <a href={href}>{label}</a>
+        ))
+      }
     </nav>
 
-    <button
-      class="nav-toggle"
-      type="button"
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="mobile-drawer"
-    >
-      <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
-    </button>
+    <!-- Header controls -->
+
+    <div class="header-controls">
+
+      <ThemeToggle />
+
+      <span
+        class="control-divider"
+        aria-hidden="true"
+      ></span>
+
+      <a
+        class="github-link"
+        href="https://github.com/SadaqahCode"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Sadaqah Code on GitHub (opens in a new tab)"
+        title="GitHub"
+      >
+        <svg
+          width="21"
+          height="21"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.16 1.73 1.16 1.01 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.28-5.12-1.25-5.12-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.76 10.76 0 0 1 5.62 0c2.14-1.45 3.08-1.15 3.08-1.15.62 1.55.24 2.69.12 2.98.72.79 1.15 1.79 1.15 3.02 0 4.32-2.63 5.28-5.14 5.56.4.35.77 1.03.77 2.08v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z" />
+        </svg>
+      </a>
+
+      <!-- Mobile toggle -->
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+    </div>
+
   </div>
 </header>
 
-<!-- Di luar <header> karena backdrop-filter bikin fixed jadi relatif ke header -->
-<div class="drawer-overlay" data-drawer-overlay></div>
-<aside id="mobile-drawer" class="drawer" aria-label="Menu" inert>
+<!-- Mobile navigation -->
+
+<dialog
+  id="mobile-drawer"
+  class="drawer"
+  aria-labelledby="drawer-title"
+>
+
   <div class="drawer-head">
-    <span class="brand">Sadaqah<span>Code</span></span>
-    <button class="drawer-close" type="button" aria-label="Close menu">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-           stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18" />
+
+    <a
+      class="brand"
+      href="/#top"
+      aria-label="Sadaqah Code home"
+    >
+      Sadaqah<span>Code</span>
+    </a>
+
+    <button
+      class="drawer-close"
+      type="button"
+      aria-label="Close menu"
+      autofocus
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="m6 6 12 12M18 6 6 18" />
       </svg>
     </button>
+
   </div>
-  <nav aria-label="Mobile navigation">
-    {links.map(({ href, label }) => <a href={href}>{label}</a>)}
-  </nav>
-</aside>
 
-<script>
-  const toggle = document.querySelector<HTMLButtonElement>(".nav-toggle")!;
-  const drawer = document.getElementById("mobile-drawer")!;
-  const overlay = document.querySelector<HTMLElement>("[data-drawer-overlay]")!;
-  const closeBtn = drawer.querySelector<HTMLButtonElement>(".drawer-close")!;
+  <div class="drawer-content">
 
-  function setOpen(open: boolean) {
-    drawer.classList.toggle("open", open);
-    overlay.classList.toggle("open", open);
-    drawer.inert = !open;
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    document.documentElement.classList.toggle("no-scroll", open);
-    (open ? closeBtn : toggle).focus();
+    <p class="drawer-label" id="drawer-title">
+      Navigation
+    </p>
+
+    <nav
+      class="drawer-nav"
+      aria-label="Mobile navigation"
+    >
+      {
+        links.map(({ href, label }, index) => (
+          <a href={href}>
+
+            <span class="drawer-number" aria-hidden="true">
+              {String(index + 1).padStart(2, "0")}
+            </span>
+
+            <span class="drawer-link-label">
+              {label}
+            </span>
+
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14m-7-7 7 7-7 7" />
+            </svg>
+
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="drawer-external">
+
+      <p class="drawer-label">Community</p>
+
+      <a
+        href="https://github.com/SadaqahCode"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+
+      <a
+        href="https://discord.gg/u5s8cJFVuA"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Discord <span aria-hidden="true">↗</span>
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="drawer-footer">
+    <p>
+      Code for the Ummah.<br />
+      <span>Charity for eternity.</span>
+    </p>
+  </div>
+
+</dialog>
+
+<style>
+  /* =====================================
+     Header foundation
+     ===================================== */
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+
+    background: var(--bg);
+
+    border-bottom: 1px solid transparent;
+
+    transition:
+      background var(--duration-normal),
+      border-color var(--duration-normal),
+      box-shadow var(--duration-normal);
   }
 
-  toggle.addEventListener("click", () => setOpen(true));
-  closeBtn.addEventListener("click", () => setOpen(false));
-  overlay.addEventListener("click", () => setOpen(false));
-  drawer.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => { 
-      drawer.classList.remove("open");
-      overlay.classList.remove("open");
-      drawer.inert = true;
-      toggle.setAttribute("aria-expanded", "false");
-      document.documentElement.classList.remove("no-scroll");
-    })
+  .site-header.is-scrolled {
+    background:
+      color-mix(
+        in srgb,
+        var(--bg) 88%,
+        transparent
+      );
+
+    border-color: var(--border);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .nav {
+    display: grid;
+
+    grid-template-columns:
+      minmax(max-content, 1fr)
+      auto
+      minmax(max-content, 1fr);
+
+    align-items: center;
+
+    height: var(--header-height);
+    gap: 1.5rem;
+  }
+
+  /* =====================================
+     Brand
+     ===================================== */
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+
+    color: var(--text);
+
+    font-size: 1.3rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.055em;
+
+    white-space: nowrap;
+  }
+
+  .brand span {
+    color: var(--primary);
+  }
+
+  .brand:hover {
+    color: var(--text);
+  }
+
+  /* =====================================
+     Desktop navigation
+     ===================================== */
+
+  .nav-desktop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(1.25rem, 2vw, 2.25rem);
+  }
+
+  .nav-desktop a {
+    position: relative;
+
+    padding-block: 0.5rem;
+
+    color: var(--muted);
+
+    font-size: 0.85rem;
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition: color var(--duration-normal);
+  }
+
+  .nav-desktop a:hover,
+  .nav-desktop a.is-active {
+    color: var(--text);
+  }
+
+  .nav-desktop a::after {
+    content: "";
+
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    height: 1px;
+
+    background: var(--primary);
+
+    transform: scaleX(0);
+    transform-origin: right;
+
+    transition:
+      transform var(--duration-normal) var(--ease-out);
+  }
+
+  .nav-desktop a:hover::after,
+  .nav-desktop a.is-active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* =====================================
+     Controls
+     ===================================== */
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 0.85rem;
+  }
+
+  .control-divider {
+    width: 1px;
+    height: 22px;
+
+    flex-shrink: 0;
+
+    background: var(--border);
+  }
+
+  .github-link {
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    color: var(--muted);
+
+    border-radius: 50%;
+
+    transition:
+      color var(--duration-normal),
+      background var(--duration-normal);
+  }
+
+  .github-link:hover {
+    color: var(--text);
+    background: var(--bg-alt);
+  }
+
+  /* =====================================
+     Mobile toggle
+     ===================================== */
+
+  .nav-toggle {
+    display: none;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+
+    color: var(--text);
+    background: transparent;
+
+    border: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .nav-toggle:hover {
+    background: var(--bg-alt);
+  }
+
+  .bars {
+    display: flex;
+    flex-direction: column;
+
+    width: 22px;
+    gap: 6px;
+  }
+
+  .bars span {
+    display: block;
+
+    width: 100%;
+    height: 1.5px;
+
+    background: currentColor;
+    border-radius: 2px;
+  }
+
+  .bars span:last-child {
+    width: 72%;
+    align-self: flex-end;
+  }
+
+  /* =====================================
+     Mobile dialog
+     ===================================== */
+
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+
+    width: min(420px, 100%);
+    max-width: 100%;
+
+    height: 100dvh;
+    max-height: 100dvh;
+
+    margin: 0;
+    padding: 1.5rem;
+
+    color: var(--text);
+    background: var(--surface);
+
+    border: 0;
+    border-left: 1px solid var(--border);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .drawer[open] {
+    display: flex;
+    flex-direction: column;
+
+    animation:
+      drawer-enter 350ms var(--ease-out) both;
+  }
+
+  .drawer::backdrop {
+    background: rgb(0 0 0 / 0.4);
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .drawer[open]::backdrop {
+    animation: backdrop-enter 250ms ease both;
+  }
+
+  @keyframes drawer-enter {
+    from {
+      transform: translateX(100%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes backdrop-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* =====================================
+     Drawer header
+     ===================================== */
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+
+    border-bottom: 1px solid var(--border);
+  }
+
+  .drawer-close {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    padding: 0;
+
+    color: var(--text);
+    background: var(--bg-alt);
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    transition:
+      background var(--duration-normal),
+      color var(--duration-normal);
+  }
+
+  .drawer-close:hover {
+    color: var(--on-primary);
+    background: var(--primary);
+  }
+
+  /* =====================================
+     Drawer navigation
+     ===================================== */
+
+  .drawer-content {
+    flex: 1;
+
+    padding-block: 3rem;
+  }
+
+  .drawer-label {
+    margin: 0 0 1rem;
+
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .drawer-nav {
+    display: grid;
+
+    border-top: 1px solid var(--border);
+  }
+
+  .drawer-nav a {
+    display: grid;
+
+    grid-template-columns:
+      26px
+      minmax(0, 1fr)
+      18px;
+
+    align-items: center;
+    gap: 0.75rem;
+
+    padding-block: 1.25rem;
+
+    color: var(--text);
+
+    border-bottom: 1px solid var(--border);
+
+    transition:
+      color var(--duration-normal);
+  }
+
+  .drawer-number {
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+  }
+
+  .drawer-link-label {
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+
+  .drawer-nav a svg {
+    color: var(--muted);
+
+    transition:
+      transform var(--duration-normal);
+  }
+
+  .drawer-nav a:hover {
+    color: var(--primary);
+  }
+
+  .drawer-nav a:hover svg {
+    color: var(--primary);
+    transform: translateX(3px);
+  }
+
+  /* =====================================
+     External links
+     ===================================== */
+
+  .drawer-external {
+    margin-top: 2.5rem;
+  }
+
+  .drawer-external a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding-block: 0.75rem;
+
+    color: var(--muted);
+
+    font-size: 0.9rem;
+  }
+
+  .drawer-external a:hover {
+    color: var(--primary);
+  }
+
+  /* =====================================
+     Drawer footer
+     ===================================== */
+
+  .drawer-footer {
+    padding-top: 1.5rem;
+
+    border-top: 1px solid var(--border);
+  }
+
+  .drawer-footer p {
+    margin: 0;
+
+    color: var(--text);
+
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.04em;
+  }
+
+  .drawer-footer p span {
+    color: var(--primary);
+  }
+
+  /* =====================================
+     Responsive
+     ===================================== */
+
+  @media (max-width: 1180px) {
+    .nav {
+      gap: 1rem;
+    }
+
+    .nav-desktop {
+      gap: 1.25rem;
+    }
+
+    .header-controls {
+      gap: 0.5rem;
+    }
+  }
+
+  @media (max-width: 1050px) {
+    .github-link,
+    .control-divider {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .nav {
+      grid-template-columns: 1fr auto;
+    }
+
+    .nav-desktop {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: grid;
+    }
+
+    .header-controls {
+      gap: 0.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .nav {
+      gap: 0.5rem;
+    }
+
+    .brand {
+      font-size: 1.15rem;
+    }
+
+    .header-controls {
+      gap: 0.25rem;
+    }
+
+    .nav-toggle {
+      width: 38px;
+      height: 38px;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .brand {
+      font-size: 1rem;
+    }
+
+    .nav {
+      gap: 0.25rem;
+    }
+  }
+
+  /* =====================================
+     Accessibility
+     ===================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .drawer[open],
+    .drawer[open]::backdrop {
+      animation: none;
+    }
+
+    .drawer-nav a:hover svg {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const header =
+    document.querySelector<HTMLElement>(
+      "[data-site-header]"
+    );
+
+  const toggle =
+    document.querySelector<HTMLButtonElement>(
+      ".nav-toggle"
+    );
+
+  const drawer =
+    document.querySelector<HTMLDialogElement>(
+      "#mobile-drawer"
+    );
+
+  const closeButton =
+    drawer?.querySelector<HTMLButtonElement>(
+      ".drawer-close"
+    );
+
+  const desktopMedia = window.matchMedia(
+    "(min-width: 901px)"
   );
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer.classList.contains("open")) setOpen(false);
-  }); 
-  window.matchMedia("(min-width: 641px)").addEventListener("change", (e) => {
-    if (e.matches && drawer.classList.contains("open")) setOpen(false);
+
+  /* =====================================
+     Sticky header
+     ===================================== */
+
+  function updateHeader() {
+    header?.classList.toggle(
+      "is-scrolled",
+      window.scrollY > 12
+    );
+  }
+
+  window.addEventListener(
+    "scroll",
+    updateHeader,
+    { passive: true }
+  );
+
+  updateHeader();
+
+  /* =====================================
+     Mobile dialog
+     ===================================== */
+
+  function openDrawer() {
+    if (!drawer || drawer.open) return;
+
+    drawer.showModal();
+
+    toggle?.setAttribute(
+      "aria-expanded",
+      "true"
+    );
+
+    toggle?.setAttribute(
+      "aria-label",
+      "Close menu"
+    );
+
+    document.documentElement.classList.add(
+      "no-scroll"
+    );
+
+    closeButton?.focus();
+  }
+
+  function closeDrawer() {
+    if (!drawer?.open) return;
+
+    drawer.close();
+  }
+
+  toggle?.addEventListener(
+    "click",
+    openDrawer
+  );
+
+  closeButton?.addEventListener(
+    "click",
+    closeDrawer
+  );
+
+  drawer?.addEventListener("close", () => {
+    toggle?.setAttribute(
+      "aria-expanded",
+      "false"
+    );
+
+    toggle?.setAttribute(
+      "aria-label",
+      "Open menu"
+    );
+
+    document.documentElement.classList.remove(
+      "no-scroll"
+    );
+
+    if (!desktopMedia.matches) {
+      toggle?.focus({
+        preventScroll: true,
+      });
+    }
   });
+
+  /* Close when clicking the backdrop */
+
+  drawer?.addEventListener("click", (event) => {
+    if (event.target !== drawer) return;
+
+    const rect = drawer.getBoundingClientRect();
+
+    const outside =
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom;
+
+    if (outside) {
+      closeDrawer();
+    }
+  });
+
+  drawer?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener(
+      "click",
+      closeDrawer
+    );
+  });
+
+  desktopMedia.addEventListener(
+    "change",
+    (event) => {
+      if (event.matches) {
+        closeDrawer();
+      }
+    }
+  );
+
+  /* =====================================
+     Active section navigation
+     ===================================== */
+
+  const navigationLinks =
+    document.querySelectorAll<HTMLAnchorElement>(
+      ".nav-desktop a"
+    );
+
+  const sections = Array.from(navigationLinks)
+    .map((link) => {
+      const url = new URL(link.href);
+
+      if (
+        url.origin !== location.origin ||
+        url.pathname !== location.pathname ||
+        !url.hash
+      ) {
+        return null;
+      }
+
+      const section = document.getElementById(
+        decodeURIComponent(url.hash.slice(1))
+      );
+
+      return section
+        ? { link, section }
+        : null;
+    })
+    .filter(
+      (item): item is {
+        link: HTMLAnchorElement;
+        section: HTMLElement;
+      } => item !== null
+    );
+
+  let ticking = false;
+
+  function updateActiveSection() {
+    const offset =
+      (header?.offsetHeight ?? 76) + 40;
+
+    let active: HTMLAnchorElement | null = null;
+
+    for (const item of sections) {
+      const rect =
+        item.section.getBoundingClientRect();
+
+      if (
+        rect.top <= offset &&
+        rect.bottom > offset
+      ) {
+        active = item.link;
+      }
+    }
+
+    navigationLinks.forEach((link) => {
+      const isActive = link === active;
+
+      link.classList.toggle(
+        "is-active",
+        isActive
+      );
+
+      if (isActive) {
+        link.setAttribute(
+          "aria-current",
+          "location"
+        );
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+
+    ticking = false;
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        requestAnimationFrame(
+          updateActiveSection
+        );
+
+        ticking = true;
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    "resize",
+    updateActiveSection
+  );
+
+  updateActiveSection();
 </script>

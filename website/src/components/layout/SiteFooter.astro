@@ -1,40 +1,758 @@
-<footer class="site-footer">
-  <div class="container foot">
-    <div class="foot-grid">
-      <nav class="foot-col" aria-label="Landing">
-        <h4>Landing</h4>
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/#about">About</a></li>
-          <li><a href="/#contribute">Contribute</a></li>
-        </ul>
-      </nav>
 
-      <nav class="foot-col" aria-label="Projects">
-        <h4>Projects</h4>
-        <ul>
-          <li><a href="/muslim-launcher">Muslim Launcher</a></li> 
-          <li><a href="https://github.com/orgs/SadaqahCode/repositories" rel="noopener" target="_blank">GitHub repo</a></li> 
-        </ul>
-      </nav>
+---
+const year = new Date().getFullYear();
 
-      <nav class="foot-col" aria-label="Contact">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="https://sadaqahcode.com">sadaqahcode.com</a></li>
-          <li><a href="mailto:sadaqahcode@proton.me">sadaqahcode@proton.me</a></li>
-          <li><a href="https://twitter.com/SadaqahCode" rel="noopener" target="_blank">@SadaqahCode</a></li>
-        </ul>
-      </nav>
+const navigation = [
+  {
+    title: "Explore",
+    links: [
+      { label: "Home", href: "/", external: false },
+      { label: "Our values", href: "/#core-value", external: false },
+      { label: "About", href: "/#about", external: false },
+      { label: "Principles", href: "/#principles", external: false },
+    ],
+  },
+  {
+    title: "Projects",
+    links: [
+      {
+        label: "Muslim Launcher",
+        href: "/muslim-launcher",
+        external: false,
+      },
+      {
+        label: "GitHub repositories",
+        href: "https://github.com/orgs/SadaqahCode/repositories",
+        external: true,
+      },
+    ],
+  },
+  {
+    title: "Get involved",
+    links: [
+      {
+        label: "Contribute",
+        href: "/#contribute",
+        external: false,
+      },
+      {
+        label: "Support",
+        href: "/#support",
+        external: false,
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/SadaqahCode",
+        external: true,
+      },
+      {
+        label: "Discord",
+        href: "https://discord.gg/u5s8cJFVuA",
+        external: true,
+      },
+    ],
+  },
+  {
+    title: "Contact",
+    links: [
+      {
+        label: "sadaqahcode.com",
+        href: "https://sadaqahcode.com",
+        external: false,
+      },
+      {
+        label: "sadaqahcode@proton.me",
+        href: "mailto:sadaqahcode@proton.me",
+        external: false,
+      },
+      {
+        label: "@SadaqahCode",
+        href: "https://twitter.com/SadaqahCode",
+        external: true,
+      },
+    ],
+  },
+];
+---
 
-      <div class="foot-brand"> 
-        <p>Sadaqah Code is an Islamic open-source initiative dedicated to building high-quality, free, and accessible digital tools for Muslims worldwide.</p>
+<footer class="site-footer" id="footer">
+  <div class="container">
+
+    <!-- Footer introduction -->
+
+    <div class="footer-intro">
+
+      <div class="footer-about">
+
+        <a
+          href="/"
+          class="footer-brand"
+          aria-label="Sadaqah Code home"
+        >
+          Sadaqah<span>Code</span>
+        </a>
+
+        <p>
+          Sadaqah Code is an Islamic open-source initiative
+          dedicated to building high-quality, free, and
+          accessible digital tools for Muslims worldwide.
+        </p>
+
+      </div>
+
+      <div class="footer-tagline">
+        <span class="tagline-dot" aria-hidden="true"></span>
+
+        <span>
+          Code for the Ummah.<br />
+          Charity for eternity.
+        </span>
       </div>
 
     </div>
 
-    <p class="foot-copy">
-      © {new Date().getFullYear()} Sadaqah Code · Open-source initiative for the benefit of the Ummah.
-    </p>
+    <!-- Navigation -->
+
+    <div class="footer-navigation">
+
+      {
+        navigation.map((group) => (
+          <nav
+            class="footer-column"
+            aria-label={`Footer ${group.title}`}
+          >
+
+            <h2>{group.title}</h2>
+
+            <ul>
+              {
+                group.links.map((link) => (
+                  <li>
+
+                    <a
+                      href={link.href}
+                      target={link.external ? "_blank" : undefined}
+                      rel={link.external ? "noopener noreferrer" : undefined}
+                    >
+
+                      <span>{link.label}</span>
+
+                      {
+                        link.external && (
+                          <>
+                            <svg
+                              class="external-arrow"
+                              width="13"
+                              height="13"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="M7 17 17 7M7 7h10v10" />
+                            </svg>
+
+                            <span class="sr-only">
+                              (opens in a new tab)
+                            </span>
+                          </>
+                        )
+                      }
+
+                    </a>
+
+                  </li>
+                ))
+              }
+            </ul>
+
+          </nav>
+        ))
+      }
+
+    </div>
+
+    <!-- Brand statement -->
+
+    <div class="footer-identity">
+
+      <div class="identity-header">
+
+        <span class="identity-label">
+          <span class="identity-dot" aria-hidden="true"></span>
+          Open-source initiative
+        </span>
+
+        <a
+          class="back-to-top"
+          href="/#top"
+          aria-label="Back to landing page top"
+        >
+          <span>Back to top</span>
+
+          <span class="top-icon">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 20V4M5 11l7-7 7 7" />
+            </svg>
+          </span>
+
+        </a>
+
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">
+        Sadaqah<span>Code</span>
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+
+    <div class="footer-bottom">
+
+      <p class="copyright">
+        © {year} Sadaqah Code.
+      </p>
+
+      <p class="footer-mission">
+        For the benefit of the Ummah.
+      </p>
+
+      <p class="footer-maintainer">
+        Maintained by
+        <a href="https://flagodna.com">FlagoDNA</a>
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M7 17 17 7M7 7h10v10" />
+        </svg>
+      </p>
+
+    </div>
+
   </div>
-</footer> 
+</footer>
+
+<style>
+  /* =====================================
+     Footer foundation
+     ===================================== */
+
+  .site-footer {
+    position: relative;
+
+    padding-top: clamp(3.5rem, 7vw, 6rem);
+
+    background: var(--bg-alt);
+    color: var(--text);
+
+    border-top: 1px solid var(--border);
+  }
+
+  /* =====================================
+     Introduction
+     ===================================== */
+
+  .footer-intro {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 3rem;
+
+    padding-bottom: 3rem;
+
+    border-bottom: 1px solid var(--border);
+  }
+
+  .footer-about {
+    max-width: 420px;
+  }
+
+  .footer-brand {
+    display: inline-block;
+
+    margin-bottom: 1.25rem;
+
+    color: var(--text);
+
+    font-size: 1.6rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.055em;
+  }
+
+  .footer-brand span {
+    color: var(--primary);
+  }
+
+  .footer-brand:hover {
+    color: var(--text);
+  }
+
+  .footer-about p {
+    max-width: 48ch;
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 0.95rem;
+    line-height: 1.85;
+
+    text-wrap: pretty;
+  }
+
+  .footer-tagline {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+
+    color: var(--muted);
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .tagline-dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    margin-top: 0.6rem;
+
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  /* =====================================
+     Navigation
+     ===================================== */
+
+  .footer-navigation {
+    display: grid;
+
+    grid-template-columns:
+      repeat(4, minmax(0, 1fr));
+
+    gap: 2.5rem;
+
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+
+  .footer-column {
+    min-width: 0;
+  }
+
+  .footer-column h2 {
+    margin-bottom: 1.5rem;
+
+    color: var(--text);
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .footer-column ul {
+    display: grid;
+    gap: 0.8rem;
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-column a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    max-width: 100%;
+
+    color: var(--muted);
+
+    font-size: 0.875rem;
+    line-height: 1.6;
+
+    transition:
+      color var(--duration-normal);
+  }
+
+  .footer-column a > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .external-arrow {
+    flex-shrink: 0;
+
+    opacity: 0.55;
+
+    transition:
+      transform 400ms var(--ease-out),
+      opacity var(--duration-normal);
+  }
+
+  .footer-column a:hover {
+    color: var(--primary);
+  }
+
+  .footer-column a:hover .external-arrow {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+
+  /* =====================================
+     Footer identity
+     ===================================== */
+
+  .footer-identity {
+    padding-top: 2rem;
+
+    border-top: 1px solid var(--border);
+  }
+
+  .identity-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .identity-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    color: var(--muted);
+
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .identity-dot {
+    width: 5px;
+    height: 5px;
+
+    flex-shrink: 0;
+
+    background: var(--primary);
+    border-radius: 50%;
+  }
+
+  /* =====================================
+     Back to top
+     ===================================== */
+
+  .back-to-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.85rem;
+
+    color: var(--muted);
+
+    font-size: 0.8rem;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    transition:
+      color var(--duration-normal);
+  }
+
+  .top-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--text);
+    background: transparent;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    transition:
+      color var(--duration-normal),
+      background var(--duration-normal),
+      border-color var(--duration-normal);
+  }
+
+  .top-icon svg {
+    transition:
+      transform 400ms var(--ease-out);
+  }
+
+  .back-to-top:hover {
+    color: var(--primary);
+  }
+
+  .back-to-top:hover .top-icon {
+    color: var(--on-primary);
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+
+  .back-to-top:hover .top-icon svg {
+    transform: translateY(-3px);
+  }
+
+  /* =====================================
+     Oversized wordmark
+     ===================================== */
+
+  .footer-wordmark {
+    container-type: inline-size;
+
+    width: 100%;
+
+    color: var(--text);
+
+    font-size: clamp(2.5rem, 14vw, 12rem);
+    font-weight: 550;
+    line-height: 1.1;
+    letter-spacing: -0.075em;
+
+    text-align: center;
+    white-space: nowrap;
+
+    user-select: none;
+  }
+
+  .footer-wordmark span {
+    color: var(--primary);
+  }
+
+  /* Fit wordmark to available container */
+
+  @supports (font-size: 1cqw) {
+    .footer-identity {
+      container-type: inline-size;
+    }
+
+    .footer-wordmark {
+      container-type: normal;
+      font-size: 16cqw;
+    }
+  }
+
+  /* =====================================
+     Bottom bar
+     ===================================== */
+
+  .footer-bottom {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    align-items: center;
+    gap: 1rem;
+
+    margin-top: clamp(1.5rem, 4vw, 3rem);
+    padding-block: 1.5rem;
+
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .footer-mission {
+    text-align: center;
+  }
+
+  .footer-maintainer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 0.35rem;
+  }
+
+  .footer-maintainer a {
+    color: var(--text);
+    font-weight: 500;
+
+    transition:
+      color var(--duration-normal);
+  }
+
+  .footer-maintainer a:hover {
+    color: var(--primary);
+  }
+
+  .footer-maintainer svg {
+    color: var(--primary);
+  }
+
+  /* =====================================
+     Tablet
+     ===================================== */
+
+  @media (max-width: 900px) {
+    .footer-navigation {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 3rem 2rem;
+    }
+
+    .footer-bottom {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-mission {
+      display: none;
+    }
+  }
+
+  /* =====================================
+     Mobile
+     ===================================== */
+
+  @media (max-width: 640px) {
+    .site-footer {
+      padding-top: 3rem;
+    }
+
+    .footer-intro {
+      flex-direction: column;
+
+      gap: 1.75rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .footer-brand {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-about p {
+      font-size: 0.9rem;
+    }
+
+    .footer-tagline {
+      font-size: 0.85rem;
+    }
+
+    .footer-navigation {
+      gap: 2.5rem 1.25rem;
+      padding-block: 2.5rem;
+    }
+
+    .footer-column h2 {
+      margin-bottom: 1rem;
+      font-size: 0.7rem;
+    }
+
+    .footer-column ul {
+      gap: 0.75rem;
+    }
+
+    .footer-column a {
+      font-size: 0.8rem;
+    }
+
+    .identity-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .identity-label {
+      font-size: 0.55rem;
+    }
+
+    .back-to-top {
+      font-size: 0.7rem;
+      gap: 0.5rem;
+    }
+
+    .top-icon {
+      width: 36px;
+      height: 36px;
+    }
+
+    .top-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .footer-bottom {
+      grid-template-columns: 1fr;
+
+      gap: 0.75rem;
+      padding-block: 1.5rem;
+
+      text-align: center;
+    }
+
+    .footer-mission {
+      display: block;
+    }
+
+    .footer-maintainer {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .footer-navigation {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .back-to-top > span:first-child {
+      display: none;
+    }
+  }
+
+  /* =====================================
+     Accessibility
+     ===================================== */
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-column a:hover .external-arrow,
+    .back-to-top:hover .top-icon svg {
+      transform: none;
+    }
+  }
+</style>

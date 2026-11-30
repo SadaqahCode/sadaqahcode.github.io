@@ -1,29 +1,224 @@
+
 ---
 import Section from "@/components/ui/Section.astro";
 ---
 
-<Section id="core-value" alt containerClass="narrow center">
-  <p class="eyebrow">Our core value</p>
-  <h2>Our work begins with intention.</h2>
-  <div class="card accent">
-    <p class="arabic" lang="ar" dir="rtl">
-      قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي لِلَّهِ رَبِّ
-      الْعَالَمِينَ
-    </p>
-    <p class="quote">
-      “Say, ‘Indeed, my prayer, my rites of sacrifice, my living and my
-      dying are for Allah, Lord of the worlds.’”
-    </p>
-    <p class="muted">Surah Al-An'am (6:162)</p>
+<Section id="core-value" alt>
+  <div class="core-value">
+
+    <div class="section-index">
+      <span>01 / Our core value</span>
+      <span class="index-line" aria-hidden="true"></span>
+    </div>
+
+    <div class="core-heading">
+      <h2>
+        Our work begins<br />
+        with <span>intention.</span>
+      </h2>
+
+      <span class="heading-line" aria-hidden="true"></span>
+    </div>
+
+    <figure class="verse">
+      <blockquote>
+        <p class="arabic verse-arabic" lang="ar" dir="rtl">
+          قُلْ إِنَّ صَلَاتِي وَنُسُكِي وَمَحْيَايَ وَمَمَاتِي
+          لِلَّهِ رَبِّ الْعَالَمِينَ
+        </p>
+
+        <p class="verse-translation">
+          “Say, ‘Indeed, my prayer, my rites of sacrifice,
+          my living and my dying are for Allah,
+          Lord of the worlds.’”
+        </p>
+      </blockquote>
+
+      <figcaption class="verse-source">
+        <span aria-hidden="true"></span>
+        Surah Al-An'am (6:162)
+      </figcaption>
+    </figure>
+
+    <div class="core-story">
+
+      <div class="story-item">
+        <span class="story-label">
+          Our intention
+        </span>
+
+        <p>
+          This verse is the foundation of our work.
+          We believe our time, knowledge, skills,
+          and efforts are part of our lives, and we
+          strive to dedicate them to Allah.
+        </p>
+      </div>
+
+      <div class="story-item">
+        <span class="story-label">
+          Our contribution
+        </span>
+
+        <p>
+          Through Sadaqah Code, we aim to make our work
+          in technology a means of benefit for the Ummah —
+          building useful tools, sharing knowledge,
+          and contributing to lasting good.
+        </p>
+      </div>
+
+    </div>
+
   </div>
-  <p class="note">
-    This verse is the foundation of our work. We believe our time,
-    knowledge, skills, and efforts are part of our lives, and we strive
-    to dedicate them to Allah.
-  </p>
-  <p>
-    Through Sadaqah Code, we aim to make our work in technology a means
-    of benefit for the Ummah — building useful tools, sharing knowledge,
-    and contributing to lasting good.
-  </p>
 </Section>
+
+<style>
+  .core-value {
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+
+  .section-index {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .index-line {
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+  }
+
+  .core-heading {
+    margin: clamp(3.5rem, 8vw, 7rem) auto;
+    text-align: center;
+  }
+
+  .core-heading h2 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.055em;
+    margin-bottom: 2rem;
+  }
+
+  .core-heading h2 span {
+    color: var(--primary);
+  }
+
+  .heading-line {
+    display: block;
+    width: 48px;
+    height: 1px;
+    margin-inline: auto;
+    background: var(--primary);
+  }
+
+  .verse {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .verse blockquote {
+    padding: 0;
+    margin: 0;
+  }
+
+  .verse-arabic {
+    font-size: clamp(2rem, 4vw, 3.3rem);
+    line-height: 2.2;
+    color: var(--primary);
+    margin-bottom: 2rem;
+  }
+
+  .verse-translation {
+    max-width: 52ch;
+    margin: 0 auto 1.75rem;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    line-height: 1.7;
+    font-weight: 400;
+    color: var(--text);
+    text-wrap: pretty;
+  }
+
+  .verse-source {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .verse-source > span {
+    width: 18px;
+    height: 1px;
+    background: var(--primary);
+  }
+
+  .core-story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+
+    margin-top: clamp(4rem, 9vw, 8rem);
+    padding-top: 2.5rem;
+
+    border-top: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .story-label {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 1rem;
+
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .story-item p {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    text-wrap: pretty;
+    margin: 0;
+  }
+
+  @media (max-width: 640px) {
+    .core-heading {
+      margin-block: 3.5rem;
+    }
+
+    .core-heading h2 {
+      font-size: clamp(2.2rem, 9vw, 3.5rem);
+    }
+
+    .verse-arabic {
+      font-size: 1.85rem;
+      line-height: 2.2;
+    }
+
+    .core-story {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .section-index {
+      gap: 1rem;
+    }
+  }
+</style>
