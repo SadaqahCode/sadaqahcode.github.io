@@ -177,7 +177,7 @@ Every form of support is appreciated.
 
 ## 📞 Connect With Us
 
-- **Website:** https://sadaqahcode.org
+- **Website:** https://sadaqahcode.com
 - **Discord:** https://discord.gg/u5s8cJFVuA
 - **Email:** sadaqahcode@proton.me
 - **Twitter / X:** [@SadaqahCode](https://twitter.com/SadaqahCode)
