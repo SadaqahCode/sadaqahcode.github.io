@@ -1,0 +1,13 @@
+---
+import { product } from "@/i18n/muslim-launcher/en";
+---
+
+<div class="ml-actions">
+  <a class="ml-button" href={product.downloads.googlePlay}>
+    Google Play <span aria-hidden="true">↗</span>
+  </a>
+  <a class="ml-text-link" href={product.downloads.github}>
+    GitHub Releases <span aria-hidden="true">↗</span>
+  </a>
+  <slot />
+</div>

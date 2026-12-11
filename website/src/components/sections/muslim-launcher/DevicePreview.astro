@@ -1,0 +1,170 @@
+---
+import ProductShot from "./ProductShot.astro";
+
+interface Props {
+  phone: { name: string; alt: string };
+  tablet?: { name: string; alt: string };
+  tone?: "green" | "mint" | "warm";
+}
+
+const { phone, tablet, tone = "warm" } = Astro.props;
+---
+
+<figure class="device-preview" data-device-preview>
+  <div class:list={["device-stage", tone]}>
+    <div class="device-view" data-device-view="phone">
+      <a href={`/data/media/muslim-launcher/landing/web/${phone.name}-840.webp`}>
+        <ProductShot {...phone} sizes="(max-width: 720px) 220px, 280px" />
+        <span class="sr-only">Open full-size screenshot</span>
+      </a>
+    </div>
+    {tablet && (
+      <div class="device-view tablet-view" data-device-view="tablet" hidden>
+        <a href={`/data/media/muslim-launcher/landing/web/${tablet.name}-1400.webp`}>
+          <ProductShot {...tablet} sizes="(max-width: 720px) 86vw, 520px" />
+          <span class="sr-only">Open full-size screenshot</span>
+        </a>
+      </div>
+    )}
+  </div>
+
+  {tablet && (
+    <div class="device-controls" data-device-controls role="group" aria-label="Screenshot device" hidden>
+      <button type="button" data-device="phone" aria-pressed="true">Phone</button>
+      <button type="button" data-device="tablet" aria-pressed="false">Tablet</button>
+    </div>
+  )}
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-device-preview]").forEach((preview) => {
+    const controls = preview.querySelector<HTMLElement>("[data-device-controls]");
+    if (!controls) return;
+
+    const buttons = controls.querySelectorAll<HTMLButtonElement>("[data-device]");
+    const views = preview.querySelectorAll<HTMLElement>("[data-device-view]");
+    controls.hidden = false;
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (button.getAttribute("aria-pressed") === "true") return;
+
+        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        views.forEach((view) => {
+          view.hidden = view.dataset.deviceView !== button.dataset.device;
+          view.classList.toggle("device-changed", !view.hidden);
+        });
+      });
+    });
+  });
+</script>
+
+<style>
+  .device-preview {
+    min-inline-size: 0;
+  }
+
+  .device-stage {
+    display: grid;
+    block-size: clamp(29rem, 46vw, 36rem);
+    padding: clamp(1rem, 3vw, 2rem);
+    border-radius: var(--radius-md);
+    background: var(--ml-warm);
+  }
+
+  .device-stage.green {
+    background: var(--ml-forest);
+  }
+
+  .device-stage.mint {
+    background: var(--ml-mint-surface);
+  }
+
+  .device-view {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 0;
+  }
+
+  .device-view[hidden],
+  .device-controls[hidden] {
+    display: none;
+  }
+
+  .device-view a {
+    display: flex;
+    justify-content: center;
+    block-size: 100%;
+    max-inline-size: 100%;
+    cursor: zoom-in;
+  }
+
+  .green .device-view a:focus-visible {
+    outline-color: var(--ml-lime);
+  }
+
+  .device-view :global(img) {
+    inline-size: auto;
+    block-size: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 16px rgb(17 38 27 / 0.18));
+  }
+
+  .tablet-view a {
+    inline-size: 100%;
+    align-items: center;
+  }
+
+  .tablet-view :global(img) {
+    inline-size: 100%;
+  }
+
+  .device-controls {
+    display: flex;
+    gap: 0.125rem;
+    width: fit-content;
+    margin: 0.75rem auto 0;
+    padding: 0.2rem;
+    border: 1px solid var(--ml-rule);
+    border-radius: var(--radius-sm);
+  }
+
+  button {
+    min-block-size: 44px;
+    min-inline-size: 4.75rem;
+    padding-inline: 0.75rem;
+    border: 0;
+    border-radius: calc(var(--radius-sm) - 2px);
+    background: transparent;
+    color: var(--ml-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  button:hover {
+    color: var(--ml-ink);
+  }
+
+  button[aria-pressed="true"] {
+    background: var(--ml-forest);
+    color: var(--ml-on-forest);
+  }
+
+  @media (max-width: 45rem) {
+    .device-stage {
+      block-size: clamp(24rem, 110vw, 29rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .device-changed {
+      animation: device-in 240ms ease-out both;
+    }
+
+    @keyframes device-in {
+      from { opacity: 0.45; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  }
+</style>

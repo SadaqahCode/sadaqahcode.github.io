@@ -1,0 +1,81 @@
+---
+const choices = [
+  { label: "Go back", result: "You return to the app drawer. You can come back whenever you choose." },
+  { label: "Open app", result: "The launcher opens the app you chose. The decision stays with you." },
+];
+---
+
+<div class="intention-demo" data-intention-demo hidden>
+  <p class="demo-label">Try the choice shown in the screenshot</p>
+  <div class="demo-actions" role="group" aria-label="Example app-opening choices">
+    {choices.map(({ label, result }) => (
+      <button type="button" data-result={result} aria-pressed="false">{label}</button>
+    ))}
+  </div>
+  <p class="demo-result" role="status"></p>
+</div>
+
+<script>
+  const demo = document.querySelector<HTMLElement>("[data-intention-demo]");
+  const result = demo?.querySelector<HTMLElement>("[role='status']");
+
+  if (demo && result) {
+    const buttons = demo.querySelectorAll<HTMLButtonElement>("button");
+    demo.hidden = false;
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        result.textContent = button.dataset.result ?? "";
+      });
+    });
+  }
+</script>
+
+<style>
+  .intention-demo {
+    padding: 1rem 1.125rem;
+    border-inline-start: 3px solid var(--ml-accent);
+    background: var(--ml-warm);
+  }
+
+  .demo-label {
+    margin-bottom: 0.65rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  .demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  button {
+    min-block-size: 44px;
+    padding-inline: 0.85rem;
+    border: 1px solid var(--ml-muted);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ml-ink);
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  button:hover,
+  button[aria-pressed="true"] {
+    background: var(--ml-forest);
+    border-color: var(--ml-forest);
+    color: var(--ml-on-forest);
+  }
+
+  .demo-result {
+    margin: 0;
+    color: var(--ml-muted);
+    font-size: 0.9rem;
+  }
+
+  .demo-result:not(:empty) {
+    margin-top: 0.75rem;
+  }
+</style>

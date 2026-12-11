@@ -1,0 +1,32 @@
+---
+import DevicePreview from "./DevicePreview.astro";
+
+interface Props {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  phone: { name: string; alt: string };
+  tablet?: { name: string; alt: string };
+  tone?: "green" | "mint" | "warm";
+  reverse?: boolean;
+}
+
+const { id, label, title, description, phone, tablet, tone, reverse = false } = Astro.props;
+const hasFollowUp = Astro.slots.has("follow-up");
+---
+
+<section
+  id={id}
+  class:list={["container", "ml-feature", { "ml-feature-reverse": reverse, "ml-feature-follow-up": hasFollowUp }]}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="ml-feature-copy">
+    <p class="ml-label">{label}</p>
+    <h2 id={`${id}-title`}>{title}</h2>
+    <p class="ml-lead">{description}</p>
+    <slot />
+  </div>
+  <DevicePreview {phone} {tablet} {tone} />
+  {hasFollowUp && <div class="ml-follow-up"><slot name="follow-up" /></div>}
+</section>

@@ -1,0 +1,27 @@
+---
+interface Props {
+  name: string;
+  alt: string;
+  sizes: string;
+  class?: string;
+  priority?: boolean;
+}
+
+const { name, alt, sizes, class: className, priority = false } = Astro.props;
+const tablet = name.endsWith("_t");
+const [small, large] = tablet ? [700, 1400] : [420, 840];
+const base = `/data/media/muslim-launcher/landing/web/${name}`;
+---
+
+<img
+  class={className}
+  src={`${base}-${small}.webp`}
+  srcset={`${base}-${small}.webp ${small}w, ${base}-${large}.webp ${large}w`}
+  {sizes}
+  {alt}
+  width={large}
+  height={tablet ? 919 : 1753}
+  loading={priority ? "eager" : "lazy"}
+  decoding="async"
+  fetchpriority={priority ? "high" : undefined}
+/>

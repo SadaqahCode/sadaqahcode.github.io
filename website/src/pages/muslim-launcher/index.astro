@@ -1,49 +1,276 @@
 ---
+import "@/styles/muslim-launcher.css";
 import Layout from "@/layouts/Layout.astro";
-
 import Hero from "@/components/sections/muslim-launcher/Hero.astro";
-import Preview from "@/components/sections/muslim-launcher/Preview.astro";
-import Philosophy from "@/components/sections/muslim-launcher/Philosophy.astro";
-import Features from "@/components/sections/muslim-launcher/Features.astro";
-import Categories from "@/components/sections/muslim-launcher/Categories.astro";
-import Boundaries from "@/components/sections/muslim-launcher/Boundaries.astro";
-import Privacy from "@/components/sections/muslim-launcher/Privacy.astro";
-import Contribute from "@/components/sections/muslim-launcher/Contribute.astro";
+import DownloadLinks from "@/components/sections/muslim-launcher/DownloadLinks.astro";
+import FeaturePanel from "@/components/sections/muslim-launcher/FeaturePanel.astro";
+import IntentionDemo from "@/components/sections/muslim-launcher/IntentionDemo.astro";
+import WallpaperPreview from "@/components/sections/muslim-launcher/WallpaperPreview.astro";
+import { categories, faq, languages, product, screens, tools } from "@/i18n/muslim-launcher/en";
 
-const repo = "https://github.com/SadaqahCode/muslim-launcher";
-
-const screenshot =
-  "https://sadaqahcode.com/data/media/muslim-launcher/screenshots.jpg";
-
-const description =
-  "Muslim Launcher is an Android launcher designed around prayer, intention, and muhasabah. No ads, no analytics, no tracking.";
-
+const icon = "/data/media/muslim-launcher/icon.png";
 const navLinks = [
-  { href: "#philosophy", label: "Philosophy" },
   { href: "#features", label: "Features" },
-  { href: "#categories", label: "Categories" },
-  { href: "#privacy", label: "Privacy" },
-  { href: "#contribute", label: "Contribute" },
-  { href: "/muslim-launcher/forms/", label: "Forms" },
+  { href: "#tools", label: "Islamic Tools" },
+  { href: "#contribute", label: "Community" },
+  { href: "#download", label: "Download" },
+];
+
+const projectLinks = [
+  { label: "Product", links: [
+    ["Features", "#features"], ["Islamic Tools", "#tools"],
+    ["Download", "#download"], ["Releases", `${product.repo}/releases`],
+  ] },
+  { label: "Community", links: [
+    ["Contribute", product.forms], ["Contributors", product.contributors],
+    ["Localization", product.localization], ["Report an issue", `${product.forms}bug-report/`],
+  ] },
+  { label: "Project", links: [
+    ["Sadaqah Code", "/"], ["Source on GitHub", product.repo], ["Privacy Policy", product.policy],
+  ] },
 ];
 ---
 
 <Layout
-  title="Muslim Launcher — Built to keep you aware"
-  description={description}
+  title={product.title}
+  description={product.description}
   navLinks={navLinks}
+  navBrand={{ href: product.path, label: product.name, icon }}
+  navGitHub={product.repo}
   schema="muslim-launcher"
-  ogImage={screenshot}
-  ogImageAlt="Muslim Launcher screenshot"
-  socialTitle="Muslim Launcher"
-  socialDescription={description}
+  ogImage="/data/media/muslim-launcher/screenshots.jpg"
+  ogImageAlt="Muslim Launcher Android home screen and app interface"
+  ogImageWidth={1600}
+  ogImageHeight={900}
+  socialTitle={product.title}
+  socialDescription={product.description}
 >
-  <Hero repo={repo} />
-  <Preview src={screenshot} />
-  <Philosophy />
-  <Features />
-  <Categories />
-  <Boundaries />
-  <Privacy />
-  <Contribute repo={repo} />
+  <div class="launcher">
+    <Hero />
+
+    <section class="ml-principle" id="philosophy" aria-labelledby="philosophy-title">
+      <div class="container ml-split">
+        <div>
+          <p class="ml-label">The philosophy</p>
+          <h2 id="philosophy-title">Guide, don’t govern.</h2>
+        </div>
+        <p class="ml-lead">A phone can help us worship, learn, work, and stay in touch. It can also pull us away from what we meant to do. Muslim Launcher makes space for prayer and reflection while leaving everyday choices in your hands.</p>
+      </div>
+    </section>
+
+    <section class="container ml-section ml-split" id="features" aria-labelledby="features-title">
+      <div>
+        <p class="ml-label">Prayer-aware Home</p>
+        <h2 id="features-title">Keep prayer in sight.</h2>
+        <p class="ml-lead">See the five daily prayers, the current prayer, or the time until the next one right on your Android home screen.</p>
+        <a class="ml-text-link" href="#preview">See the Home screen <span aria-hidden="true">↑</span></a>
+      </div>
+      <dl class="ml-rows">
+        <div><dt>Prayer at a glance</dt><dd>See the current prayer highlighted or count down to the next one. Choose how long the highlight lasts and how often the countdown refreshes.</dd></div>
+        <div><dt>Dates and location</dt><dd>See the Hijri date, Gregorian date, and the location used for your prayer times.</dd></div>
+        <div><dt>Compact or detailed</dt><dd>Keep the prayer and calendar information compact or show more about the data sources you selected.</dd></div>
+      </dl>
+    </section>
+
+    <FeaturePanel
+      id="intentional-opening"
+      label="Intentional app opening"
+      title="Pause before you open."
+      description="When you open an app out of habit, a brief reflection can help you decide if it’s what you meant to do. Choose which apps prompt you, and whether to add a short delay."
+      {...screens.opening}
+      tone="green"
+    >
+      <p class="ml-note">Reflections can take the app’s category, time of day, and nearby prayer times into account. Choose a brief, Islamic, or casual style, and set the day periods that suit you.</p>
+      <IntentionDemo slot="follow-up" />
+    </FeaturePanel>
+
+    <FeaturePanel
+      id="categories"
+      label="App organization"
+      title="Give your apps a place."
+      description="Group apps by the role they play in your life. Categories help you find apps and decide when the launcher should offer a pause. Each category reflects how you use an app."
+      {...screens.categories}
+      reverse
+    >
+      <dl class="ml-rows compact">
+        {categories.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </FeaturePanel>
+
+    <div class="ml-tinted">
+      <FeaturePanel
+        id="ibadah"
+        label="Ibadah Mode"
+        title="Make space for worship."
+        description="Switch to a simpler Home with a clock, the date, upcoming prayer information, and the apps you choose to keep close."
+        {...screens.ibadah}
+        tone="mint"
+      >
+        <ul class="ml-list">
+          <li>Keep essential apps, such as calls or messages, within reach and open Islamic tools from Home.</li>
+          <li>Enter or leave whenever you choose, from Home or Android Quick Settings.</li>
+          <li>Connect Android’s Do Not Disturb with your permission.</li>
+        </ul>
+      </FeaturePanel>
+    </div>
+
+    <div class="ml-section" id="tools">
+      <FeaturePanel
+        id="tools-preview"
+        label="Islamic tools"
+        title="Everyday tools, within reach."
+        description="Open the Tools screen from Home or Ibadah Mode. Where available, reading tools include original Arabic, translations, transliteration, and references."
+        {...screens.tools}
+        tone="mint"
+        reverse
+      >
+        <a class="ml-text-link" href="https://links.sadaqahcode.com/muslim-launcher/tools">Explore the tools documentation <span aria-hidden="true">↗</span></a>
+      </FeaturePanel>
+      <div class="container">
+        <ul class="ml-tool-list" role="list">
+          {tools.map(({ name, group, text, icon: toolIcon }) => (
+            <li>
+              <span class="ml-tool-icon" aria-hidden="true" set:html={toolIcon}></span>
+              <div>
+                <p class="ml-tool-group">{group}</p>
+                <h3>{name}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p class="ml-note ml-tool-note">The calculators are educational. Consult qualified guidance for questions about your circumstances.</p>
+      </div>
+    </div>
+
+    <section class="ml-tinted ml-section" id="data" aria-labelledby="data-title">
+      <div class="container ml-split">
+        <div>
+          <p class="ml-label">Location, prayer times and Hijri dates</p>
+          <h2 id="data-title">Choose the sources you follow.</h2>
+          <p class="ml-lead">Prayer time calculations and Hijri dates can vary by region and community. Set your location by GPS or choose a supported country and city manually. Select separate prayer and Hijri providers, and a calculation method where available.</p>
+        </div>
+        <div>
+          <p>Previously retrieved data is available offline. The launcher can refresh data where supported and pick up Hijri date corrections.</p>
+          <ul class="ml-link-list" role="list">
+            <li><a href={`${product.forms}prayer-times/`}>Report a prayer time</a></li>
+            <li><a href={`${product.forms}hijri/`}>Suggest a Hijri date correction</a></li>
+            <li><a href={`${product.forms}location-gps/`}>Report a GPS location issue</a></li>
+            <li><a href={`${product.forms}location-manual/`}>Report a manual location issue</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <FeaturePanel
+      id="personalization"
+      label="Personalization"
+      title="Your home. Your preferences."
+      description="Choose what’s on Home, how your app drawer is organized, and how the launcher looks and feels."
+      {...screens.settings}
+      reverse
+    >
+      <dl class="ml-rows compact">
+        <div><dt>Appearance and wallpaper</dt><dd>Choose light, dark, or system theme, set a custom color, and adjust wallpaper blur, darkening, and contrast.</dd></div>
+        <div><dt>Home, app drawer and dock</dt><dd>Pin apps, search or filter by category, and adjust columns, spacing, icons, text size, labels, and dock layout.</dd></div>
+        <div><dt>Android controls</dt><dd>Add widgets, change the clock format, open the notification shade, set up double-tap lock, or manage installed apps through Android.</dd></div>
+      </dl>
+    </FeaturePanel>
+
+    <WallpaperPreview />
+
+    <FeaturePanel
+      id="languages"
+      label="Localization"
+      title="Use it in your language."
+      description="Choose from six languages for the interface and supported Islamic content."
+      {...screens.languages}
+      tone="mint"
+    >
+      <ul class="ml-languages" role="list">
+        {languages.map(({ code, name }) => <li lang={code} dir="auto">{name}</li>)}
+      </ul>
+      <ul class="ml-link-list" role="list">
+        <li><a href={product.localization}>Contribute a translation</a></li>
+        <li><a href={`${product.forms}language-request/`}>Request a language</a></li>
+      </ul>
+    </FeaturePanel>
+
+    <section class="ml-dark ml-section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container ml-split">
+        <div>
+          <p class="ml-label">Privacy</p>
+          <h2 id="privacy-title">Your attention is yours.</h2>
+          <p class="ml-lead">No ads, analytics, behavioral tracking, or account required for core features.</p>
+          <a class="ml-text-link" href={product.policy}>Read the Privacy Policy <span aria-hidden="true">↗</span></a>
+        </div>
+        <div id="not">
+          <p>Settings are stored on your device. Permissions are optional where the feature allows, and are requested for a specific purpose. Prayer times, calendar updates, and other online content may rely on external providers.</p>
+          <p>Muslim Launcher does not score worship, monitor religious practice, or sell personal information.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container ml-section" id="contribute" aria-labelledby="community-title">
+      <p class="ml-label">Open source and community</p>
+      <h2 id="community-title">Built in the open.</h2>
+      <p class="ml-lead ml-measure">Read the source, see who built the launcher, or help improve it. Developers, translators, and people who spot a mistake in their daily use all have a place here.</p>
+      <div class="ml-community">
+        <div>
+          <h3>Contribute through the website</h3>
+          <p>Use anonymous forms to report bugs or crashes, correct content, check prayer times or dates, improve location data, or suggest an Islamic tool.</p>
+          <ul class="ml-link-list" role="list">
+            <li><a href={product.forms}>Open contribution forms</a></li>
+            <li><a href={product.localization}>Help translate</a></li>
+            <li><a href={product.contributors}>Meet the contributors</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Work with us on GitHub</h3>
+          <p>File an issue with your GitHub account or follow the contribution guide to propose a change to the app.</p>
+          <ul class="ml-link-list" role="list">
+            <li><a href={product.repo}>View source code</a></li>
+            <li><a href={`${product.repo}/issues`}>Browse GitHub issues</a></li>
+            <li><a href={`${product.repo}/blob/main/CONTRIBUTING.md`}>Read the contribution guide</a></li>
+            <li><a href={`${product.repo}/blob/main/ROADMAP.md`}>View the roadmap</a></li>
+            <li><a href={`${product.repo}/blob/main/data/docs/en/DEVELOPER_CONTRACT.md`}>Read the developer contract</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="ml-tinted ml-section" id="faq" aria-labelledby="faq-title">
+      <div class="container ml-split ml-faq">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <div>
+          {faq.map(([question, answer]) => (
+            <details>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="ml-dark ml-section" id="download" aria-labelledby="download-title">
+      <div class="container ml-download">
+        <img src={icon} alt="" width="48" height="48" loading="lazy" />
+        <h2 id="download-title">Make room for what matters.</h2>
+        <p class="ml-lead">Install Muslim Launcher for Android 7.0 or later from Google Play or download the APK from GitHub. Then set Muslim Launcher as your default Home app.</p>
+        <DownloadLinks />
+      </div>
+    </section>
+
+    <div class="container ml-project-links">
+      {projectLinks.map(({ label, links }) => (
+        <nav aria-label={`Muslim Launcher ${label.toLowerCase()}`}>
+          <h2>{label}</h2>
+          <ul role="list">
+            {links.map(([text, href]) => <li><a href={href}>{text}</a></li>)}
+          </ul>
+        </nav>
+      ))}
+    </div>
+  </div>
 </Layout>

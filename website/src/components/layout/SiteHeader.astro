@@ -3,6 +3,8 @@
 import ThemeToggle from "@/components/ui/ThemeToggle.astro";
 
 interface Props {
+  brand?: { href: string; label: string; icon: string };
+  github?: string;
   links?: {
     href: string;
     label: string;
@@ -10,6 +12,8 @@ interface Props {
 }
 
 const {
+  brand,
+  github = "https://github.com/SadaqahCode",
   links = [
     { href: "/#core-value", label: "Our values" },
     { href: "/#about", label: "About" },
@@ -18,19 +22,20 @@ const {
     { href: "/#support", label: "Support" },
   ],
 } = Astro.props;
+const brandName = brand?.label ?? "Sadaqah Code";
 ---
 
-<header class="site-header" data-site-header>
+<header class:list={["site-header", { "product-header": brand }]} data-site-header>
   <div class="container nav">
 
     <!-- Brand -->
 
     <a
       class="brand"
-      href="/#top"
-      aria-label="Sadaqah Code home"
+      href={brand?.href ?? "/#top"}
+      aria-label={`${brandName} home`}
     >
-      Sadaqah<span>Code</span>
+      {brand ? <><img src={brand.icon} alt="" width="32" height="32" />{brand.label}</> : <>Sadaqah<span>Code</span></>}
     </a>
 
     <!-- Desktop navigation -->
@@ -59,10 +64,10 @@ const {
 
       <a
         class="github-link"
-        href="https://github.com/SadaqahCode"
+        href={github}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Sadaqah Code on GitHub (opens in a new tab)"
+        aria-label={`${brandName} on GitHub (opens in a new tab)`}
         title="GitHub"
       >
         <svg
@@ -108,10 +113,10 @@ const {
 
     <a
       class="brand"
-      href="/#top"
-      aria-label="Sadaqah Code home"
+      href={brand?.href ?? "/#top"}
+      aria-label={`${brandName} home`}
     >
-      Sadaqah<span>Code</span>
+      {brand ? <><img src={brand.icon} alt="" width="32" height="32" />{brand.label}</> : <>Sadaqah<span>Code</span></>}
     </a>
 
     <button
@@ -182,7 +187,7 @@ const {
       <p class="drawer-label">Community</p>
 
       <a
-        href="https://github.com/SadaqahCode"
+        href={github}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -279,6 +284,11 @@ const {
 
   .brand span {
     color: var(--primary);
+  }
+
+  .brand img {
+    flex: none;
+    margin-inline-end: 0.45rem;
   }
 
   .brand:hover {
@@ -683,6 +693,12 @@ const {
     .github-link,
     .control-divider {
       display: none;
+    }
+  }
+
+  @media (min-width: 901px) and (max-width: 1050px) {
+    .product-header .github-link {
+      display: grid;
     }
   }
 

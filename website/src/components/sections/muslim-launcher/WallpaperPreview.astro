@@ -1,0 +1,428 @@
+---
+import ProductShot from "./ProductShot.astro";
+import { gradientPresets, solidPresets } from "@/i18n/muslim-launcher/wallpapers";
+
+const modes = [
+  ["default", "Default"],
+  ["solid", "Solid"],
+  ["gradient", "Gradient"],
+  ["image", "Image"],
+];
+
+const palettes = [
+  { mode: "solid", label: "Solid color presets", presets: solidPresets, selected: "Ivory" },
+  { mode: "gradient", label: "Gradient presets", presets: gradientPresets, selected: "Silver Sage" },
+];
+
+const assetPath = "/data/media/muslim-launcher/landing/web";
+---
+
+<section class="container wallpaper-preview" id="wallpaper" aria-labelledby="wallpaper-title" data-wallpaper-preview>
+  <div class="wallpaper-copy">
+    <header class="wallpaper-heading">
+      <p class="ml-label">Wallpaper</p>
+      <h2 id="wallpaper-title">Make Home yours.</h2>
+      <p class="ml-lead">
+        Keep the launcher’s default green wallpaper, choose a solid color or gradient,
+        or use a photo of your own.
+      </p>
+    </header>
+
+    <form class="wallpaper-form" hidden>
+      <fieldset class="wallpaper-field">
+        <legend>Try a wallpaper</legend>
+        <div class="wallpaper-modes">
+          {modes.map(([value, label]) => (
+            <label class="wallpaper-choice">
+              <input type="radio" name="wallpaper-mode" value={value} checked={value === "default"} />
+              <span class="mode-label">{label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      {palettes.map(({ mode, label, presets, selected }) => (
+        <fieldset class="wallpaper-field" data-wallpaper-panel={mode} hidden>
+          <legend>{label}</legend>
+          <div class="wallpaper-swatches">
+            {presets.map(([name, ...colors]) => (
+              <label class="wallpaper-choice" title={name}>
+                <input
+                  type="radio"
+                  name={`wallpaper-${mode}`}
+                  value={name}
+                  data-colors={colors.join(",")}
+                  checked={name === selected}
+                  aria-label={name}
+                />
+                <span
+                  class="wallpaper-swatch"
+                  style={`--swatch: ${colors.length === 1 ? colors[0] : `linear-gradient(${colors.join(",")})`}`}
+                  aria-hidden="true"
+                ></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+
+      <div class="wallpaper-photo" data-wallpaper-panel="image" hidden>
+        <label for="wallpaper-photo">Choose an image</label>
+        <input id="wallpaper-photo" type="file" accept="image/*" aria-describedby="wallpaper-photo-note" />
+        <p id="wallpaper-photo-note">Your image stays in this browser.</p>
+      </div>
+      <p class="wallpaper-status" role="status">Default wallpaper</p>
+    </form>
+  </div>
+
+  <figure class="wallpaper-figure">
+    <div class="wallpaper-stage" data-wallpaper-stage data-preview="default">
+      <div class="wallpaper-phone" role="img" aria-label="Muslim Launcher Home with the selected wallpaper">
+        <div class="wallpaper-fill" aria-hidden="true">
+          <img data-preview-photo alt="" />
+        </div>
+        <ProductShot name="ss1" alt="" sizes="(max-width: 720px) 200px, 260px" class="wallpaper-original" />
+        <img class="wallpaper-layer" data-tone="light" src={`${assetPath}/wallpaper-home-light.webp`} alt="" width="640" height="1336" loading="lazy" decoding="async" />
+        <img class="wallpaper-layer" data-tone="dark" src={`${assetPath}/wallpaper-home-dark.webp`} alt="" width="640" height="1336" loading="lazy" decoding="async" />
+      </div>
+    </div>
+    <figcaption>Wallpaper preview on Muslim Launcher Home</figcaption>
+  </figure>
+</section>
+
+<script>
+  const preview = document.querySelector<HTMLElement>("[data-wallpaper-preview]");
+  const form = preview?.querySelector<HTMLFormElement>("form");
+  const stage = preview?.querySelector<HTMLElement>("[data-wallpaper-stage]");
+  const status = form?.querySelector<HTMLElement>("[role='status']");
+  const photo = stage?.querySelector<HTMLImageElement>("[data-preview-photo]");
+  const fileInput = form?.querySelector<HTMLInputElement>("input[type='file']");
+
+  if (form && stage && status && photo && fileInput) {
+    const panels = form.querySelectorAll<HTMLElement>("[data-wallpaper-panel]");
+    const layers = {
+      light: stage.querySelector<HTMLImageElement>("[data-tone='light']"),
+      dark: stage.querySelector<HTMLImageElement>("[data-tone='dark']"),
+    };
+    let renderVersion = 0;
+    let photoVersion = 0;
+    let photoUrl = "";
+
+    const toneFor = (colors: string[]) => {
+      // Use lighter screenshot text on dark wallpapers.
+      const brightness = colors.reduce((total, color) => {
+        const red = Number.parseInt(color.slice(1, 3), 16);
+        const green = Number.parseInt(color.slice(3, 5), 16);
+        const blue = Number.parseInt(color.slice(5, 7), 16);
+        return total + 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+      }, 0) / colors.length;
+      return brightness < 135 ? "dark" : "light";
+    };
+
+    async function render() {
+      if (!form || !stage || !status) return;
+      const version = ++renderVersion;
+      const mode = form.querySelector<HTMLInputElement>("[name='wallpaper-mode']:checked")?.value;
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.wallpaperPanel !== mode;
+      });
+
+      if (!mode || mode === "default" || (mode === "image" && !photoUrl)) {
+        stage.dataset.preview = "default";
+        stage.removeAttribute("data-image");
+        status.textContent = mode === "image" ? "Choose an image to see it on Home." : "Default wallpaper";
+        return;
+      }
+
+      const preset = form.querySelector<HTMLInputElement>(`[name="wallpaper-${mode}"]:checked`);
+      const colors = preset?.dataset.colors?.split(",") ?? [];
+      const isImage = mode === "image";
+      const tone = isImage ? "dark" : toneFor(colors);
+      const background = colors.length > 1 ? `linear-gradient(${colors.join(",")})` : colors[0];
+
+      try {
+        await layers[tone]?.decode();
+      } catch {
+        if (version === renderVersion) status.textContent = "The wallpaper preview could not load.";
+        return;
+      }
+
+      if (version !== renderVersion) return;
+      stage.style.setProperty("--wallpaper-background", background ?? "#26382d");
+      stage.toggleAttribute("data-image", isImage);
+      stage.dataset.preview = tone;
+      status.textContent = isImage ? "Your image is shown on Home." : `${preset?.value} wallpaper`;
+    }
+
+    form.addEventListener("submit", (event) => event.preventDefault());
+    form.addEventListener("change", (event) => {
+      if (event.target !== fileInput) void render();
+    });
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+
+      const version = ++photoVersion;
+      const url = URL.createObjectURL(file);
+      const candidate = new Image();
+      candidate.src = url;
+
+      try {
+        await candidate.decode();
+      } catch {
+        URL.revokeObjectURL(url);
+        if (version === photoVersion && form.querySelector<HTMLInputElement>("[name='wallpaper-mode']:checked")?.value === "image") {
+          status.textContent = "This image could not be opened. Try a PNG, JPEG, or WebP file.";
+        }
+        return;
+      }
+
+      if (version !== photoVersion) {
+        URL.revokeObjectURL(url);
+        return;
+      }
+
+      photo.src = url;
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+      photoUrl = url;
+      void render();
+    });
+
+    form.hidden = false;
+    // Browsers can restore radio state when a visitor navigates back.
+    void render();
+  }
+</script>
+
+<style>
+  .wallpaper-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.75rem, 6vw, 6rem);
+    padding-block: calc(var(--ml-space) * 0.7);
+  }
+
+  .wallpaper-field {
+    min-inline-size: 0;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .wallpaper-field legend,
+  .wallpaper-photo label {
+    margin-block-end: 0.5rem;
+    padding: 0;
+    font-size: 0.9rem;
+    font-weight: 650;
+  }
+
+  .wallpaper-modes,
+  .wallpaper-swatches {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .wallpaper-modes {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.4rem), 1fr));
+  }
+
+  .wallpaper-swatches {
+    grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    max-block-size: 9.75rem;
+    overflow: auto;
+    padding: 0.25rem;
+    scroll-padding: 0.25rem;
+  }
+
+  .wallpaper-choice {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .wallpaper-choice input {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: 1px;
+    block-size: 1px;
+    opacity: 0;
+  }
+
+  .mode-label,
+  .wallpaper-swatch {
+    display: grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    border: 1px solid var(--ml-rule);
+    border-radius: var(--radius-sm);
+  }
+
+  .mode-label {
+    padding-inline: 0.5rem;
+    color: var(--ml-ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .wallpaper-choice input:checked + .mode-label {
+    border-color: var(--ml-accent);
+    background: var(--ml-mint-surface);
+    color: var(--ml-accent);
+  }
+
+  .wallpaper-swatch {
+    background: var(--swatch);
+  }
+
+  .wallpaper-choice input:checked + .wallpaper-swatch,
+  .wallpaper-choice input:focus-visible + span {
+    outline: 2px solid var(--ml-accent);
+    outline-offset: 2px;
+  }
+
+  .wallpaper-choice input:focus-visible + .wallpaper-swatch {
+    outline-style: dashed;
+  }
+
+  .wallpaper-photo label,
+  .wallpaper-photo input {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  .wallpaper-photo input {
+    min-block-size: 2.75rem;
+    font-size: 0.9rem;
+  }
+
+  .wallpaper-photo input::file-selector-button {
+    min-block-size: 2.75rem;
+    margin-inline-end: 0.6rem;
+    padding-inline: 0.75rem;
+    border: 1px solid var(--ml-rule);
+    border-radius: var(--radius-sm);
+    background: var(--ml-warm);
+    color: var(--ml-ink);
+    cursor: pointer;
+  }
+
+  .wallpaper-status,
+  .wallpaper-photo p,
+  figcaption {
+    color: var(--ml-muted);
+    font-size: 0.85rem;
+  }
+
+  .wallpaper-status {
+    min-block-size: 1.5em;
+    margin: 0.65rem 0 0;
+  }
+
+  .wallpaper-photo p {
+    margin-block: 0.35rem 0;
+  }
+
+  .wallpaper-stage {
+    display: grid;
+    place-items: center;
+    min-inline-size: 0;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border-radius: var(--radius-md);
+    background: var(--ml-warm);
+  }
+
+  .wallpaper-phone {
+    position: relative;
+    isolation: isolate;
+    inline-size: clamp(10rem, 23vw, 15.5rem);
+    max-inline-size: 100%;
+    filter: drop-shadow(0 12px 16px rgb(17 38 27 / 0.18));
+  }
+
+  .wallpaper-fill {
+    position: absolute;
+    z-index: -1;
+    inset: 2.3% 5.1% 3% 5.3%;
+    overflow: hidden;
+    border-radius: 7% / 3%;
+    background: var(--wallpaper-background, #26382d);
+  }
+
+  .wallpaper-fill img {
+    display: none;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    filter: brightness(0.45);
+  }
+
+  [data-image] .wallpaper-fill img {
+    display: block;
+  }
+
+  .wallpaper-layer {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+  }
+
+  [data-preview="light"] [data-tone="light"],
+  [data-preview="dark"] [data-tone="dark"] {
+    opacity: 1;
+  }
+
+  [data-preview]:not([data-preview="default"]) :global(.wallpaper-original) {
+    opacity: 0;
+  }
+
+  :global(.wallpaper-original) {
+    inline-size: 100%;
+  }
+
+  figcaption {
+    margin-block-start: 0.55rem;
+    text-align: center;
+  }
+
+  @media (max-width: 45rem) {
+    .wallpaper-preview {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: start;
+      gap: 0.5rem 0.85rem;
+    }
+
+    .wallpaper-copy {
+      display: contents;
+    }
+
+    .wallpaper-heading,
+    .wallpaper-preview:has(.wallpaper-form[hidden]) .wallpaper-figure {
+      grid-column: 1 / -1;
+    }
+
+    .wallpaper-figure {
+      grid-column: 2;
+    }
+
+    .wallpaper-modes {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wallpaper-swatches {
+      max-block-size: 6.5rem;
+    }
+
+    .wallpaper-stage {
+      padding: 0.55rem;
+    }
+
+    .wallpaper-phone {
+      inline-size: min(100%, 14rem);
+    }
+  }
+</style>

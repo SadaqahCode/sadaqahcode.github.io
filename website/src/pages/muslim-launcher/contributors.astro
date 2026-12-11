@@ -1,0 +1,200 @@
+---
+import { z } from "astro/zod";
+import fallback from "@/assets/data/muslim-launcher/contributors.json";
+import Layout from "@/layouts/Layout.astro";
+
+const projectPath = "/muslim-launcher/";
+const repo = "https://github.com/SadaqahCode/muslim-launcher";
+const source =
+  "https://raw.githubusercontent.com/SadaqahCode/muslim-launcher/main/.all-contributorsrc";
+
+const httpsUrl = z.string().url().startsWith("https://");
+const contributorList = z.object({
+  contributors: z.array(
+    z.object({
+      login: z.string().min(1),
+      name: z.string(),
+      avatar_url: httpsUrl,
+      profile: httpsUrl,
+      contributions: z.array(
+        z.union([z.string(), z.object({ type: z.string() })]),
+      ),
+    }),
+  ),
+});
+
+let { contributors } = contributorList.parse(fallback);
+
+try {
+  const response = await fetch(source, { signal: AbortSignal.timeout(4000) });
+  if (!response.ok) {
+    throw new Error(`GitHub returned HTTP ${response.status}`);
+  }
+  ({ contributors } = contributorList.parse(await response.json()));
+} catch (error) {
+  const reason = error instanceof Error ? error.message : String(error);
+  console.warn(`[muslim-launcher] Using the bundled contributor list: ${reason}`);
+}
+---
+
+<Layout
+  title="Contributors — Muslim Launcher"
+  description="Meet the people who contribute to Muslim Launcher."
+  navLinks={[{ href: projectPath, label: "Muslim Launcher" }]}
+>
+  <div class="container contributors-page">
+    <header>
+      <a class="project-link" href={projectPath}>← Muslim Launcher</a>
+      <h1>Contributors</h1>
+      <p>Thanks to everyone who helps build and maintain Muslim Launcher.</p>
+    </header>
+
+    {
+      contributors.length ? (
+        <ul class="contributors" role="list">
+          {contributors.map(({ login, name, avatar_url, profile, contributions }) => (
+            <li class="contributor">
+              <img
+                src={avatar_url}
+                alt=""
+                width="64"
+                height="64"
+                decoding="async"
+                loading="lazy"
+              />
+              <div class="details">
+                <h2>
+                  <a href={profile}>{name || login}</a>
+                </h2>
+                <p class="username">@{login}</p>
+                {contributions.length > 0 && (
+                  <ul class="roles" role="list" aria-label="Contribution types">
+                    {contributions.map((contribution) => {
+                      const type =
+                        typeof contribution === "string" ? contribution : contribution.type;
+                      return <li>{type.replaceAll("-", " ")}</li>;
+                    })}
+                  </ul>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>No contributors are listed yet.</p>
+      )
+    }
+
+    <div class="related-links">
+      <a href={`${projectPath}#contribute`}>How to contribute</a>
+      <a href={`${repo}#contributors`}>Contributors on GitHub</a>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .contributors-page {
+    max-width: 1020px;
+    padding-block: clamp(2.5rem, 6vw, 5rem) var(--section-space);
+  }
+
+  header {
+    margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .project-link,
+  .related-links a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .project-link {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    margin-bottom: 0.75rem;
+    font-size: clamp(2.75rem, 7vw, 5rem);
+  }
+
+  header p,
+  .username {
+    color: var(--muted);
+  }
+
+  .contributors,
+  .roles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contributors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    gap: 1rem;
+  }
+
+  .contributor {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .contributor img {
+    flex: none;
+    object-fit: cover;
+    background: var(--bg-alt);
+    border-radius: var(--radius-full);
+  }
+
+  .details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.15rem;
+  }
+
+  h2 a:hover,
+  h2 a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .username {
+    font-size: 0.875rem;
+  }
+
+  .roles,
+  .related-links {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .roles {
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .roles li {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+    background: var(--accent-bg);
+    font-size: 0.8rem;
+    text-transform: capitalize;
+  }
+
+  .related-links {
+    gap: 0.75rem 1.5rem;
+    margin-top: 1.5rem;
+  }
+</style>

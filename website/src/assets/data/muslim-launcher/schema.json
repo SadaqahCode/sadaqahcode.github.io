@@ -45,10 +45,14 @@
       "@type": "SoftwareApplication",
       "@id": "https://github.com/SadaqahCode/muslim-launcher#software",
       "name": "Muslim Launcher",
+      "url": "https://sadaqahcode.com/muslim-launcher/",
+      "downloadUrl": [
+        "https://play.google.com/store/apps/details?id=com.sadaqahcode.muslimlauncher",
+        "https://github.com/SadaqahCode/muslim-launcher/releases/latest"
+      ],
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Android 7.0+",
-      "softwareVersion": "0.26.16",
-      "description": "An Android launcher designed around Salah, intention, and muhasabah. It helps Muslims use their phones more consciously through a prayer-centered home screen, intentional app organization, and digital boundaries.",
+      "description": "An open-source Android launcher with prayer times, Hijri dates, Ibadah Mode, intentional app opening, and Islamic tools.",
       "image": {
         "@type": "ImageObject",
         "url": "https://sadaqahcode.com/data/media/muslim-launcher/icon.png"
@@ -65,20 +69,20 @@
     },
     {
       "@type": "WebPage",
-      "@id": "https://sadaqahcode.com/#webpage",
-      "url": "https://sadaqahcode.com/",
-      "name": "Sadaqah Code — Code for the Ummah. Charity for eternity.",
+      "@id": "https://sadaqahcode.com/muslim-launcher/#webpage",
+      "url": "https://sadaqahcode.com/muslim-launcher/",
+      "name": "Muslim Launcher — An Intentional Android Launcher",
       "isPartOf": {
         "@id": "https://sadaqahcode.com/#website"
       },
       "about": {
-        "@id": "https://sadaqahcode.com/#organization"
+        "@id": "https://github.com/SadaqahCode/muslim-launcher#software"
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://sadaqahcode.com/data/media/og-image.png",
-        "width": 1200,
-        "height": 630
+        "url": "https://sadaqahcode.com/data/media/muslim-launcher/screenshots.jpg",
+        "width": 1600,
+        "height": 900
       },
       "inLanguage": "en"
     }

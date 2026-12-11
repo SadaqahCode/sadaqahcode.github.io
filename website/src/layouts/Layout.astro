@@ -11,12 +11,16 @@ type SeoProps = Parameters<typeof Seo>[0];
 
 interface Props extends Partial<SeoProps> {
   navLinks?: { href: string; label: string }[];
+  navBrand?: { href: string; label: string; icon: string };
+  navGitHub?: string;
 }
 
 const {
   title = "Sadaqah Code — Code for the Ummah. Charity for eternity.",
   description = "Sadaqah Code is an Islamic open-source initiative building free, accessible digital tools for Muslims, guided by Islamic values and respect for privacy.",
   navLinks,
+  navBrand,
+  navGitHub,
   ...seo
 } = Astro.props;
 ---
@@ -76,12 +80,12 @@ const {
     />
   </head>
 
-  <body>
+  <body id="page-top">
     <a class="skip-link" href="#main">
       Skip to content
     </a>
 
-    <SiteHeader links={navLinks} />
+    <SiteHeader links={navLinks} brand={navBrand} github={navGitHub} />
 
     <main id="main">
       <slot />
