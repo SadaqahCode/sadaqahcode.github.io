@@ -3,9 +3,10 @@ interface Props {
   href: string;
   title: string;
   blank?: boolean;
+  heading?: "h2" | "h3";
 }
 
-const { href, title, blank = false } = Astro.props;
+const { href, title, blank = false, heading: Heading = "h3" } = Astro.props;
 ---
 
 <a
@@ -14,6 +15,6 @@ const { href, title, blank = false } = Astro.props;
   target={blank ? "_blank" : undefined}
   rel={blank ? "noopener noreferrer" : undefined}
 >
-  <h3>{title}</h3>
+  <Heading>{title}</Heading>
   <p><slot /></p>
 </a>

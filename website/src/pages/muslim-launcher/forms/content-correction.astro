@@ -1,0 +1,15 @@
+---
+import ContentCorrectionPage from "@/components/pages/muslim-launcher/ContentCorrectionPage.astro";
+import { contentCorrectionEn } from "@/i18n/content-correction/en";
+import Layout from "@/layouts/Layout.astro";
+
+const navLinks = [{ href: "/muslim-launcher/", label: "Muslim Launcher" }];
+---
+
+<Layout
+  title={contentCorrectionEn.metaTitle}
+  description={contentCorrectionEn.metaDescription}
+  navLinks={navLinks}
+>
+  <ContentCorrectionPage copy={contentCorrectionEn} />
+</Layout>

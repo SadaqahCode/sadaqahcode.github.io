@@ -1,0 +1,53 @@
+---
+import ReportPage from "./ReportPage.astro";
+import type { ContentCorrectionCopy } from "@/i18n/content-correction/en";
+import { reportApiUrl } from "@/scripts/report-api";
+
+interface Props {
+  copy: ContentCorrectionCopy;
+}
+
+const { copy } = Astro.props;
+const { fields } = copy;
+
+const contentCorrectionUrl =
+  import.meta.env.PUBLIC_CONTENT_CORRECTION_API_URL?.trim() || reportApiUrl("content-correction");
+
+const githubReportUrl =
+  "https://github.com/SadaqahCode/muslim-launcher/issues/new?template=content_correction.yml";
+---
+
+<ReportPage
+  copy={copy}
+  action={contentCorrectionUrl}
+  turnstileAction="content_correction"
+  githubReportUrl={githubReportUrl}
+  groups={[
+    {
+      legend: copy.affectedContent,
+      grid: true,
+      fields: [
+        { kind: "text", name: "app_version", ...fields.appVersion },
+        { kind: "select", name: "content_type", required: true, ...fields.contentType },
+        { kind: "text", name: "language", required: true, ...fields.language },
+        { kind: "text", name: "affected_content", required: true, ...fields.affectedContent },
+      ],
+    },
+    {
+      legend: copy.correctionDetails,
+      fields: [
+        { kind: "textarea", name: "current_content", required: true, dir: "auto", ...fields.currentContent },
+        { kind: "textarea", name: "suggested_correction", dir: "auto", ...fields.suggestedCorrection },
+        { kind: "textarea", name: "explanation", required: true, ...fields.explanation },
+      ],
+    },
+    {
+      legend: copy.supportingInformation,
+      fields: [
+        { kind: "textarea", name: "references", ...fields.references },
+        { kind: "attachments", name: "attachments", accept: "image/*", ...fields.attachments },
+        { kind: "textarea", name: "additional_context", ...fields.additionalContext },
+      ],
+    },
+  ]}
+/>

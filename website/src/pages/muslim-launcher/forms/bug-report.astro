@@ -1,0 +1,15 @@
+---
+import BugReportPage from "@/components/pages/muslim-launcher/BugReportPage.astro";
+import { bugReportEn } from "@/i18n/bug-report/en";
+import Layout from "@/layouts/Layout.astro";
+
+const navLinks = [{ href: "/muslim-launcher/", label: "Muslim Launcher" }];
+---
+
+<Layout
+  title={bugReportEn.metaTitle}
+  description={bugReportEn.metaDescription}
+  navLinks={navLinks}
+>
+  <BugReportPage copy={bugReportEn} />
+</Layout>

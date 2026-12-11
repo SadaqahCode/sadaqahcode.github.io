@@ -1,0 +1,58 @@
+---
+import ReportPage from "./ReportPage.astro";
+import type { BugReportCopy } from "@/i18n/bug-report/en";
+import { reportApiUrl } from "@/scripts/report-api";
+
+interface Props {
+  copy: BugReportCopy;
+}
+
+const { copy } = Astro.props;
+const { fields } = copy;
+
+const bugReportUrl =
+  import.meta.env.PUBLIC_BUG_REPORT_API_URL?.trim() || reportApiUrl("bug-reports");
+
+const githubReportUrl =
+  "https://github.com/SadaqahCode/muslim-launcher/issues/new?template=bug_report.yml";
+const breadcrumbs = [
+  { href: "/muslim-launcher/", label: "Muslim Launcher" },
+  { href: "/muslim-launcher/forms/", label: "Forms" },
+];
+---
+
+<ReportPage
+  copy={copy}
+  action={bugReportUrl}
+  turnstileAction="bug_report"
+  githubReportUrl={githubReportUrl}
+  breadcrumbs={breadcrumbs}
+  groups={[
+    {
+      legend: copy.appAndDevice,
+      grid: true,
+      fields: [
+        { kind: "text", name: "app_version", required: true, ...fields.appVersion },
+        { kind: "text", name: "android_version", required: true, ...fields.androidVersion },
+        { kind: "text", name: "device", required: true, ...fields.device },
+        { kind: "text", name: "app_language", ...fields.appLanguage },
+      ],
+    },
+    {
+      legend: copy.issueDetails,
+      fields: [
+        { kind: "text", name: "affected_feature", required: true, ...fields.affectedFeature },
+        { kind: "textarea", name: "description", required: true, rows: 5, ...fields.description },
+        { kind: "textarea", name: "reproduction", placeholder: "1.\n2.\n3.", ...fields.reproduction },
+        { kind: "select", name: "frequency", required: true, ...fields.frequency },
+      ],
+    },
+    {
+      legend: copy.supportingInformation,
+      fields: [
+        { kind: "attachments", name: "attachments", accept: "image/*,video/*", ...fields.attachments },
+        { kind: "textarea", name: "additional_context", ...fields.additionalContext },
+      ],
+    },
+  ]}
+/>

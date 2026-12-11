@@ -1,0 +1,64 @@
+---
+import LinkCard from "@/components/ui/LinkCard.astro";
+import Layout from "@/layouts/Layout.astro";
+
+const navLinks = [{ href: "/muslim-launcher/", label: "Muslim Launcher" }];
+---
+
+<Layout
+  title="Translation — Muslim Launcher"
+  description="Help translate Muslim Launcher on Crowdin or submit translation changes through a GitHub pull request."
+  navLinks={navLinks}
+>
+  <div class="container narrow localization-page">
+    <header>
+      <a class="forms-link" href="/muslim-launcher/forms/">All forms</a>
+      <h1>Translate Muslim Launcher</h1>
+    </header>
+
+    <div class="grid translation-options">
+      <LinkCard
+        href="https://crowdin.com/project/muslim-launcher"
+        title="Translate on Crowdin"
+        heading="h2"
+      >
+        Choose a language to translate or review in your browser.
+      </LinkCard>
+      <LinkCard
+        href="https://github.com/SadaqahCode/muslim-launcher/compare"
+        title="Open a GitHub pull request"
+        heading="h2"
+      >
+        <strong>Recommended.</strong> Commit your translation changes to a branch in your fork, then open a pull request.
+      </LinkCard>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .localization-page {
+    padding-block: clamp(2.5rem, 6vw, 5rem) var(--section-space);
+  }
+
+  .forms-link {
+    display: inline-block;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  h1 {
+    margin-bottom: 2rem;
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    text-wrap: balance;
+  }
+
+  .translation-options :global(.card h2) {
+    font-size: 1.3rem;
+  }
+
+  .translation-options :global(.card p) {
+    color: var(--muted);
+  }
+</style>

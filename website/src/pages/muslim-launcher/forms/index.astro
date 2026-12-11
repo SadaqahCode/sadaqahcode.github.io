@@ -1,0 +1,83 @@
+---
+import LinkCard from "@/components/ui/LinkCard.astro";
+import { bugReportEn } from "@/i18n/bug-report/en";
+import { contentCorrectionEn } from "@/i18n/content-correction/en";
+import { reportRequestsEn } from "@/i18n/report-form/requests-en";
+import Layout from "@/layouts/Layout.astro";
+
+const navLinks = [{ href: "/muslim-launcher/", label: "Muslim Launcher" }];
+const forms = [
+  { slug: "bug-report", title: bugReportEn.title, description: bugReportEn.metaDescription },
+  { slug: "content-correction", title: contentCorrectionEn.title, description: contentCorrectionEn.metaDescription },
+  ...Object.entries(reportRequestsEn).map(([slug, { title, description }]) => ({
+    slug,
+    title,
+    description,
+  })),
+];
+---
+
+<Layout
+  title="Forms — Muslim Launcher"
+  description="Report issues, request features, or help translate Muslim Launcher."
+  navLinks={navLinks}
+>
+  <div class="container forms-page">
+    <header>
+      <p class="eyebrow">Muslim Launcher</p>
+      <h1>Forms</h1>
+    </header>
+
+    <div class="form-cards">
+      {
+        forms.map(({ slug, title, description }) => (
+          <LinkCard href={`/muslim-launcher/forms/${slug}/`} title={title} heading="h2">
+            {description}
+          </LinkCard>
+        ))
+      }
+      <LinkCard href="/muslim-launcher/localization/" title="Translation" heading="h2">
+        Translate or review Muslim Launcher on Crowdin or GitHub.
+      </LinkCard>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .forms-page {
+    max-width: 1100px;
+    padding-block: clamp(2.5rem, 6vw, 5rem) var(--section-space);
+  }
+
+  .forms-page .eyebrow {
+    margin-bottom: 0.75rem;
+  }
+
+  .forms-page h1 {
+    margin-bottom: 2rem;
+    font-size: clamp(2.75rem, 7vw, 5rem);
+  }
+
+  .form-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+    gap: 1rem;
+  }
+
+  .form-cards :global(.card) {
+    padding: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .form-cards :global(.card h2) {
+    font-size: 1.3rem;
+  }
+
+  .form-cards :global(.card p) {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .form-cards :global(.card:hover h2) {
+    color: var(--primary-hover);
+  }
+</style>

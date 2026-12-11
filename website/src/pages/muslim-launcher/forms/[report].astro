@@ -1,0 +1,59 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import ReportPage from "@/components/pages/muslim-launcher/ReportPage.astro";
+import { reportFormEn } from "@/i18n/report-form/en";
+import { reportRequestsEn } from "@/i18n/report-form/requests-en";
+import Layout from "@/layouts/Layout.astro";
+import { reportApiUrl } from "@/scripts/report-api";
+
+export function getStaticPaths() {
+  return Object.entries(reportRequestsEn).map(([slug, report]) => ({
+    params: { report: slug },
+    props: { slug, report },
+  }));
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { slug, report } = Astro.props;
+
+const action = reportApiUrl(slug);
+const template = slug.replaceAll("-", "_");
+const githubReportUrl =
+  `https://github.com/SadaqahCode/muslim-launcher/issues/new?template=${template}.yml`;
+const navLinks = [{ href: "/muslim-launcher/", label: "Muslim Launcher" }];
+const breadcrumbs = [...navLinks, { href: "/muslim-launcher/forms/", label: "Forms" }];
+
+const copy = {
+  ...reportFormEn,
+  title: report.title,
+  intro: report.intro,
+  formLabel: report.title,
+  submit: report.submit,
+  contributorCredit: {
+    ...reportFormEn.contributorCredit,
+    recommendation: "If you’re familiar with GitHub, we recommend submitting there.",
+    description: "Web submissions are excluded from the contributors list.",
+  },
+  submission: {
+    ...reportFormEn.submission,
+    sending: "Submitting…",
+    success: "Your submission was sent to GitHub.",
+    successWithIssue: "Your submission was sent to GitHub as issue #{id}.",
+  },
+};
+---
+
+<Layout
+  title={`${report.title} — Muslim Launcher`}
+  description={report.description}
+  navLinks={navLinks}
+>
+  <ReportPage
+    copy={copy}
+    groups={report.groups}
+    action={action}
+    turnstileAction={template}
+    githubReportUrl={githubReportUrl}
+    breadcrumbs={breadcrumbs}
+  />
+</Layout>
